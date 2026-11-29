@@ -1,553 +1,467 @@
 <!doctype html>
-<html lang="es" class="ld">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RyM Servicios · Modelería industrial para fundición</title>
-<meta name="description" content="Modelos, placas y cajas de noyo para fundición en madera, aluminio, resina epoxi, telgopor e impresión 3D. Del plano al metal. Más de 40 años en San Francisco, Córdoba.">
-<meta name="theme-color" content="#06080b">
+<title>RyM Servicios · Modelería industrial para fundición · San Francisco, Córdoba</title>
+<meta name="description" content="Modelos, placas y cajas de noyo para fundición en madera, aluminio, resina epoxi, telgopor e impresión 3D. Diseño 3D en SolidWorks e Inventor. Más de 40 años en San Francisco, Córdoba.">
+<meta name="theme-color" content="#0c0d0e">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RyM Servicios · Del plano al metal">
-<meta property="og:description" content="Modelería industrial para fundición. Madera, aluminio, resina epoxi, telgopor e impresión 3D. San Francisco, Córdoba.">
+<meta property="og:title" content="RyM Servicios · Modelería industrial para fundición">
+<meta property="og:description" content="Modelos, placas y cajas de noyo en madera, aluminio, resina epoxi, telgopor e impresión 3D. San Francisco, Córdoba.">
 <meta property="og:image" content="https://benjapiumetti10-lang.github.io/RyM-Servicios/img/r/portada.jpg">
 <meta property="og:url" content="https://benjapiumetti10-lang.github.io/RyM-Servicios/">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations"),url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
-</style>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="rym3d.min.js">
 <style>
-/* RyM Servicios — del plano al metal. Oscuro, cian de plano CAD y naranja de colada. */
+@font-face{font-family:"Plex";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plex";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plex";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PlexMono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"PlexMono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+
+/* RyM Servicios — sobria y técnica: grafito, líneas finas y un solo acento (naranja de colada). */
 :root{
-  --bg:#06080b; --bg2:#0a0e13; --panel:#0d1218; --panel2:#111821;
-  --line:rgba(150,210,255,.09); --line2:rgba(150,210,255,.18);
-  --fg:#e8eef5; --mute:#8592a3; --dim:#56616f;
-  --cy:#3df0ff; --cy2:#14b8d4; --hot:#ff5a1f; --hot2:#ffb347; --wa:#25d366;
-  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --m:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --gut:max(20px,env(safe-area-inset-left,0px));
-  --ease:cubic-bezier(.2,.8,.2,1);
+  --bg:#0c0d0e; --bg2:#101113; --panel:#141619; --panel2:#181b1f;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --fg:#ececea; --fg2:#c6c9cd; --mute:#9096a0; --dim:#626871;
+  --acc:#ff6a2b; --acc2:#ff8a55; --cad:#a9dcff; --ok:#25d366;
+  --f:"Plex",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --m:"PlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
-::selection{background:var(--cy);color:#001014}
-.ld body{overflow:hidden}
-.wrap{width:100%;max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--m);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.k{color:var(--cy)}
-.h{color:var(--hot)}
-h1,h2,h3{margin:0;font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:.92;text-wrap:balance}
-h2{font-size:clamp(40px,6.4vw,104px)}
+::selection{background:var(--acc);color:#140600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,3.6vw,52px);line-height:1.06}
+h2{font-size:clamp(28px,2.6vw,38px);line-height:1.12}
+h3{font-size:18px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 p{margin:0}
+.lbl{font:500 12px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.lbl i{width:6px;height:6px;background:var(--acc);display:inline-block}
+.lead{color:var(--fg2);font-size:17px;line-height:1.6;max-width:36em}
+.muted{color:var(--mute)}
 
-/* grano y luz de fondo */
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
-@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+/* encabezado */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(12,13,14,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.sc{border-bottom-color:var(--line)}
+.hdr .wrap{height:64px;display:flex;align-items:center;gap:28px}
+.hdr .logo img{height:30px;width:auto}
+.hdr nav{display:flex;gap:4px;margin-left:auto}
+.hdr nav a{font-size:14px;color:var(--fg2);padding:8px 12px;border-radius:6px;transition:color .2s,background .2s}
+.hdr nav a:hover{color:var(--fg);background:rgba(255,255,255,.05)}
+.hdr .act{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;border-radius:8px;font:500 15px/1 var(--f);border:1px solid var(--line2);background:transparent;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.04)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#160700}
+.btn.pri:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(3px)}
+.ico{width:38px;padding:0}
+.burger{display:none}
 
-/* barra de avance */
-.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:80;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cy),var(--hot));box-shadow:0 0 12px var(--cy)}
+/* portada */
+.hero{padding:clamp(28px,4vw,56px) 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"t v" "m v";gap:20px clamp(28px,4vw,56px);align-items:center}
+.htxt{grid-area:t;align-self:end}
+.hmk{grid-area:m;align-self:start}
+#viewer{grid-area:v}
+.htxt{display:grid;gap:22px;align-content:center}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.makes{display:flex;flex-wrap:wrap;gap:6px 6px;margin-top:8px}
+.makes span{font-size:13px;color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
 
-/* cargador */
-.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path 1s var(--ease) .1s;clip-path:inset(0 0 0 0)}
-.loader .in{width:min(420px,80vw);display:grid;gap:14px}
-.loader .row{display:flex;justify-content:space-between;align-items:baseline}
-.loader b{font:800 clamp(64px,14vw,120px)/.8 var(--f);font-stretch:125%;letter-spacing:-.04em}
-.loader .bar{height:1px;background:var(--line2);position:relative;overflow:hidden}
-.loader .bar i{position:absolute;inset:0;background:var(--cy);transform-origin:0;transform:scaleX(var(--p,0));box-shadow:0 0 10px var(--cy)}
-html:not(.ld) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
+/* visor tipo CAD */
+.vp{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.vp-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:transparent;cursor:pointer;padding:7px 12px;font:500 12.5px/1 var(--f);color:var(--mute);border-right:1px solid var(--line);transition:background .2s,color .2s}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--fg)}
+.seg button[data-mode][aria-pressed="true"]{background:var(--acc);color:#160700}
+.vp-gl{position:relative;flex:1;min-height:0;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 45%,#1c2025 0%,#121417 70%);cursor:grab}
+.vp-gl:active{cursor:grabbing}
+.vp-gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vp-gl::after{content:"Cargando modelo…";position:absolute;inset:0;display:grid;place-items:center;font:500 12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+.vp.ready .vp-gl::after{content:none}
+.vp.error .vp-gl::after{content:"No se pudo cargar el 3D en este equipo."}
+.vp-dims{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vp-dim{position:absolute;left:0;top:0;margin:-10px 0 0 -22px;width:44px;text-align:center;font:500 11.5px/20px var(--m);color:#e6ebf0;background:rgba(18,20,23,.88);border-radius:3px;transition:opacity .3s}
+.vp-hud{position:absolute;left:12px;top:10px;font:500 11px/1.5 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+.vp-hud b{color:var(--fg2);font-weight:500}
+.vp-triad{position:absolute;right:10px;bottom:8px;width:48px;height:48px;pointer-events:none}
+.vp-triad line{stroke-width:1.6}
+.vp-triad text{font:500 9px var(--m);text-anchor:middle}
+.vp-foot{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel2);font:500 12px/1 var(--m);color:var(--mute)}
+.vp-foot label{display:flex;align-items:center;gap:12px;flex:1;min-width:220px;max-width:420px;letter-spacing:.04em;text-transform:uppercase}
+.vp-foot label b{color:var(--fg);font-weight:500;width:3.2em;text-align:right}
+.vp-foot .env{letter-spacing:.02em}
+.vp-foot .env b{color:var(--fg2);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:22px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--acc) var(--v,0%),var(--line2) var(--v,0%))}
+input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--acc)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 3px rgba(255,106,43,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:0}
+.tbtn{border:1px solid var(--line2);background:transparent;border-radius:6px;cursor:pointer;padding:5px 9px;font:500 11px/1 var(--m);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.tbtn[aria-pressed="true"]{color:var(--fg);border-color:rgba(255,255,255,.3)}
 
-/* cursor */
-.cur,.cur-r{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
-.cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
-.cur-r{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(61,240,255,.55);display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s,opacity .3s}
-.cur-r span{font:600 9px/1 var(--m);letter-spacing:.14em;color:#001014;opacity:0;transition:opacity .2s}
-.has-cur .cur,.has-cur .cur-r{opacity:1}
-.c-link .cur-r{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(61,240,255,.12);border-color:var(--cy)}
-.c-drag .cur-r{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--cy);border-color:var(--cy)}
-.c-drag .cur-r span{opacity:1}
-@media (pointer:fine){.has-cur,.has-cur a,.has-cur button,.has-cur label{cursor:none}}
+/* datos rápidos */
+.facts{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div.f{padding:22px 20px 22px 0;display:grid;gap:4px;border-right:1px solid var(--line);padding-left:20px}
+.facts div.f:first-child{padding-left:0}
+.facts div.f:last-child{border-right:0}
+.facts b{font-weight:500;font-size:17px;letter-spacing:-.01em}
+.facts span{font-size:13.5px;color:var(--mute)}
 
-/* navegación */
-.nav{position:fixed;z-index:70;left:0;right:0;top:0;padding-top:calc(14px + env(safe-area-inset-top,0px));transition:transform .5s var(--ease)}
-.nav.hide{transform:translateY(-120%)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.nav .logo img{height:34px;width:auto}
-.nav nav{display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line2);background:rgba(8,12,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px}
-.nav nav a{font:600 12px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;padding:11px 14px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
-.nav nav a:hover{color:var(--fg);background:rgba(255,255,255,.05)}
-.nav .cta{background:var(--cy);color:#001014!important;box-shadow:0 0 24px rgba(61,240,255,.35)}
-.nav .cta:hover{background:#fff!important}
-.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(8,12,16,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative;cursor:pointer}
-.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:var(--fg);transition:transform .4s var(--ease),top .4s var(--ease)}
-.burger i:first-child{top:18px}.burger i:last-child{top:26px}
-.menu-open .burger i:first-child{top:22px;transform:rotate(45deg)}
-.menu-open .burger i:last-child{top:22px;transform:rotate(-45deg)}
-.mmenu{position:fixed;inset:0;z-index:65;background:rgba(6,8,11,.96);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--gut);clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .7s var(--ease)}
-.menu-open .mmenu{clip-path:circle(150% at calc(100% - 44px) 44px)}
-.mmenu a{font:800 clamp(40px,12vw,64px)/1 var(--f);font-stretch:125%;letter-spacing:-.03em;padding:6px 0;display:flex;gap:14px;align-items:baseline}
-.mmenu a small{font:600 12px/1 var(--m);color:var(--cy);letter-spacing:.1em}
-.mmenu .mono{margin-top:28px;color:var(--mute);line-height:2}
+/* secciones */
+.sec{padding:clamp(64px,8vw,112px) 0}
+.sec.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.shead>div{display:grid;gap:14px}
+.shead p.lead{justify-self:end;font-size:16px;color:var(--mute);max-width:30em}
 
-/* botones */
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 26px;border-radius:999px;font:700 15px/1 var(--f);letter-spacing:.01em;border:1px solid var(--line2);overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fg);transform:translateY(101%);transition:transform .45s var(--ease)}
-.btn:hover{color:#05080b;border-color:var(--fg)}
-.btn:hover::before{transform:none}
-.btn.pri{background:var(--cy);color:#001014;border-color:var(--cy);box-shadow:0 0 0 0 rgba(61,240,255,.5),0 10px 40px -8px rgba(61,240,255,.55);animation:pulse 2.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,240,255,.45),0 10px 40px -8px rgba(61,240,255,.55)}70%{box-shadow:0 0 0 16px rgba(61,240,255,0),0 10px 40px -8px rgba(61,240,255,.55)}100%{box-shadow:0 0 0 0 rgba(61,240,255,0),0 10px 40px -8px rgba(61,240,255,.55)}}
-.btn .ar{display:inline-block;transition:transform .35s var(--ease)}
-.btn:hover .ar{transform:translateX(4px) rotate(-45deg)}
-.btn svg{width:20px;height:20px}
+/* materiales */
+.mat{border-top:1px solid var(--line2)}
+.mrow{display:grid;grid-template-columns:84px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.mrow:hover{background:rgba(255,255,255,.02)}
+.mrow.hd{padding:10px 0;font:500 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.mrow.hd:hover{background:none}
+.thumb{width:84px;height:64px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.thumb img{max-width:78%;max-height:78%;width:auto;height:auto;object-fit:contain}
+.thumb.t{font:500 13px var(--m);color:var(--mute)}
+.mrow h3{font-size:17px}
+.mrow .use{color:var(--fg2);font-size:15px}
+.mrow .det{color:var(--mute);font-size:14.5px}
+.extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:20px;display:grid;gap:10px;align-content:start;transition:border-color .25s}
+.card:hover{border-color:var(--line2)}
+.card .n{font:500 11.5px/1 var(--m);color:var(--dim);letter-spacing:.06em}
+.card p{color:var(--mute);font-size:14.5px}
 
-/* ===== PORTADA ===== */
-.hero{position:relative;height:230vh}
-.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.h3d{position:absolute;inset:0}
-.h3d canvas{width:100%;height:100%;display:block;cursor:grab}
-.h3d.grab canvas{cursor:grabbing}
-.h3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 62% 50%,transparent 45%,var(--bg) 100%),linear-gradient(90deg,rgba(6,8,11,.7),transparent 45%)}
-.bp{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(rgba(150,210,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,210,255,.035) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;-webkit-mask-image:radial-gradient(520px circle at var(--mx,70%) var(--my,45%),#000 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.08) 100%);mask-image:radial-gradient(520px circle at var(--mx,70%) var(--my,45%),#000 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.08) 100%)}
-.hui{position:absolute;inset:0;pointer-events:none;display:flex;padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:28px}
-.hui .wrap{flex:1;height:auto;display:grid;grid-template-rows:auto 1fr auto;gap:20px}
-.hui a,.hui button{pointer-events:auto}
-.htop{display:flex;justify-content:space-between;color:var(--mute)}
-.htop span{display:flex;gap:10px;align-items:center}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.hmain{align-self:end;display:grid;gap:26px;max-width:860px}
-.h1{font-size:clamp(52px,7.6vw,136px);line-height:.86}
-.h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
-.h1 .l>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
-.h1 .l:nth-child(2)>span{transition-delay:.12s}
-html:not(.ld) .h1 .l>span{transform:none}
-.h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--cy)}
-.h1 .g{background:linear-gradient(95deg,#fff 0%,#ffd38a 35%,var(--hot) 70%,#ff2e00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hsub{font-size:clamp(17px,1.5vw,21px);color:#b9c3cf;max-width:30em;text-shadow:0 2px 18px var(--bg),0 0 4px var(--bg)}
-.hsub b{color:var(--fg);font-weight:600}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.fade-up{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
-html:not(.ld) .fade-up{opacity:1;transform:none}
-.hud{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:110px;width:300px;border:1px solid var(--line2);background:rgba(8,12,16,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 18px;display:grid;gap:10px;font:400 11px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase}
-.hud::before,.hud::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--cy)}
-.hud::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
-.hud::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.hud .r{display:flex;justify-content:space-between;gap:10px;color:var(--mute)}
-.hud .r b{color:var(--fg);font-weight:600;text-align:right}
-.hud .st{color:var(--cy)}
-.hud .st.hot{color:var(--hot2)}
-.hud .bar{height:3px;background:var(--line2);position:relative}
-.hud .bar i{position:absolute;inset:0;transform-origin:0;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--cy),var(--hot));box-shadow:0 0 10px var(--hot)}
-.hud .pct{font:800 44px/1 var(--f);font-stretch:125%;letter-spacing:-.03em;display:flex;align-items:baseline;justify-content:space-between}
-.hud .pct small{font:400 11px/1 var(--m);letter-spacing:.1em;color:var(--mute)}
-.hbot{display:flex;justify-content:space-between;align-items:end;color:var(--mute);padding-right:76px}
-.cue{display:flex;gap:12px;align-items:center}
-.cue i{width:1px;height:44px;background:linear-gradient(var(--cy),transparent);position:relative;overflow:hidden}
-.cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 1.8s infinite}
-@keyframes cue{to{top:100%}}
-.drag-hint{display:flex;gap:8px;align-items:center}
-.done-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);font:600 12px/1 var(--m);letter-spacing:.2em;padding:10px 14px;border:1px solid var(--hot2);color:var(--hot2);background:rgba(20,8,2,.6);opacity:0;transition:opacity .5s,transform .5s var(--ease);pointer-events:none;margin-left:15%;margin-top:-30vh}
-.done .done-badge{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-/* ===== FRASE ===== */
-.say{padding:min(22vh,200px) 0 min(16vh,150px)}
-.say p{font:700 clamp(30px,4.6vw,72px)/1.06 var(--f);font-stretch:112%;letter-spacing:-.025em;max-width:17em;text-wrap:balance}
-.say p span{color:#26303b;transition:color .3s}
-.say p span.on{color:var(--fg)}
-.say p span.k.on{color:var(--cy);text-shadow:0 0 30px rgba(61,240,255,.4)}
-.say .mono{color:var(--mute);margin-bottom:28px;display:block}
-
-/* ===== CINTAS ===== */
-.tape{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:linear-gradient(90deg,var(--bg),var(--bg2),var(--bg))}
-.tape .row{display:flex;width:max-content;animation:mq 38s linear infinite}
-.tape .row.rev{animation-direction:reverse;animation-duration:46s;margin-top:10px}
-.tape .row span{font:800 clamp(38px,6vw,92px)/1 var(--f);font-stretch:125%;letter-spacing:-.03em;padding:0 .35em;display:flex;align-items:center;gap:.5em;white-space:nowrap}
-.tape .row span::after{content:"";width:.28em;height:.28em;background:var(--hot);transform:rotate(45deg);box-shadow:0 0 14px var(--hot)}
-.tape .row.rev span{font-size:clamp(20px,2.4vw,34px);color:transparent;-webkit-text-stroke:1px rgba(232,238,245,.45);font-stretch:110%}
-.tape .row.rev span::after{background:var(--cy);box-shadow:0 0 12px var(--cy);width:.32em;height:.32em}
-.tape .skew{transition:transform .4s var(--ease)}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* ===== SECCIONES ===== */
-section{position:relative}
-.sec{padding:min(18vh,170px) 0}
-.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:clamp(36px,6vw,72px)}
-.shead .mono{color:var(--cy);display:flex;gap:10px;align-items:center;margin-bottom:18px}
-.shead .mono::before{content:"";width:28px;height:1px;background:var(--cy);box-shadow:0 0 8px var(--cy)}
-.shead p.side{color:var(--mute);max-width:22em;font-size:16px}
-[data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-[data-r].in{opacity:1;transform:none}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-.split .w>i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1s var(--ease)}
-.split.in .w>i{transform:none}
-
-/* servicios: bento */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(272px,auto);gap:14px;grid-template-areas:"mad mad alu i3d" "mad mad noy noy" "pla pla cad epo" "pla pla tel tel"}
-.card{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);border-radius:18px;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transition:border-color .4s,transform .6s var(--ease)}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(61,240,255,.13),transparent 45%);opacity:0;transition:opacity .4s}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),var(--cy),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
-.card:hover::before,.card:hover::after{opacity:1}
-.card .top{display:flex;justify-content:space-between;color:var(--dim);font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
-.card .top b{color:var(--cy);font-weight:600}
-.card h3{font-size:clamp(26px,2.5vw,40px);line-height:.95;text-shadow:0 2px 20px var(--panel)}
-.card p{color:var(--mute);font-size:15px;margin-top:10px;max-width:24em;text-shadow:0 1px 12px var(--panel),0 0 3px var(--panel)}
-.card .pic{position:absolute;z-index:-1;height:auto;right:-4%;top:12%;width:62%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:transform .9s var(--ease)}
-.card:hover .pic{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
-.card .pic::after{content:""}
-.c-mad{grid-area:mad}.c-alu{grid-area:alu}.c-i3d{grid-area:i3d}.c-noy{grid-area:noy}.c-pla{grid-area:pla}.c-cad{grid-area:cad}.c-epo{grid-area:epo}.c-tel{grid-area:tel}
-.c-mad .pic{width:64%;right:4%;top:9%}
-.c-mad h3{font-size:clamp(40px,5vw,84px)}
-.c-alu .pic,.c-cad .pic{width:40%;right:6%;top:13%}
-.c-i3d .pic{width:56%;right:5%;top:20%}
-.c-noy .pic{width:30%;right:6%;top:12%}
-.c-alu p,.c-i3d p,.c-cad p,.c-noy p{max-width:56%}
-.c-i3d .pic{width:54%;top:22%}
-.c-mad .pic{width:66%;top:12%;right:3%}
-.c-pla .pic{width:74%;right:4%;top:16%}
-.c-pla h3{font-size:clamp(34px,4vw,64px)}
-.big-word{position:absolute;right:-6px;bottom:-14px;z-index:-1;font:900 clamp(80px,11vw,170px)/.8 var(--f);font-stretch:125%;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(61,240,255,.16)}
-.c-tel .big-word{-webkit-text-stroke-color:rgba(255,90,31,.2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips span{font:600 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--line2);border-radius:999px;color:#b5c0cc}
-
-/* proceso: horizontal */
-.proc{background:var(--bg2);border-block:1px solid var(--line)}
-.proc .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.proc .shead{margin-bottom:28px}
-.track{display:flex;gap:22px;width:max-content;padding-left:max(20px,calc((100vw - 1360px)/2 + 20px));padding-right:12vw;will-change:transform}
-.rail{position:relative;height:1px;background:var(--line2);margin:0 0 26px;overflow:visible}
-.rail i{position:absolute;left:0;top:0;height:1px;width:100%;transform-origin:0;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--cy),var(--hot));box-shadow:0 0 12px var(--cy)}
-.step{position:relative;width:min(400px,78vw);height:min(56vh,480px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:none;overflow:hidden;transition:border-color .5s}
-.step.act{border-color:rgba(61,240,255,.5);box-shadow:0 0 0 1px rgba(61,240,255,.15),0 30px 80px -30px rgba(61,240,255,.35)}
-.step .n{font:900 96px/.8 var(--f);font-stretch:125%;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(232,238,245,.22);transition:-webkit-text-stroke-color .5s}
-.step.act .n{-webkit-text-stroke-color:var(--cy)}
-.step .im{position:absolute;inset:20% 8% 32% 8%;display:flex;align-items:center;justify-content:center}
-.step .im img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55));transition:transform 1s var(--ease)}
-.step.act .im img{transform:scale(1.06) rotate(-2deg)}
-.step .im.paper img{border-radius:6px;transform:rotate(-4deg);box-shadow:0 20px 50px -10px rgba(0,0,0,.7)}
-.step h3{font-size:clamp(24px,2.2vw,32px)}
-.step p{color:var(--mute);font-size:15px;margin-top:8px}
-.step.real{width:min(620px,86vw)}
-.step.real .im{inset:20% 5% 30% 5%}
-.step.real .im img{border-radius:10px}
+/* proceso */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;counter-reset:s}
+.steps li{padding:18px 16px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;background:var(--panel);position:relative}
+.steps li:last-child{border-right:0}
+.steps .im{height:110px;display:grid;place-items:center;border-bottom:1px dashed var(--line);margin:-2px -2px 6px;padding-bottom:12px}
+.steps .im img{max-height:96px;max-width:88%;width:auto;height:auto;object-fit:contain}
+.steps .im.paper img{border-radius:3px;max-height:84px}
+.steps .n{font:500 11.5px/1 var(--m);color:var(--acc);letter-spacing:.06em}
+.steps h3{font-size:16px}
+.steps p{color:var(--mute);font-size:14px;line-height:1.5}
+.real{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--panel)}
+.real p{color:var(--fg2);font-size:14.5px}
+.real button{white-space:nowrap}
 
 /* despiece */
-.lab{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0f1821 0%,var(--bg) 70%);position:relative}
-.dp-view{position:relative;height:min(72vh,680px);min-height:420px;cursor:grab}
+.lab{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.dp-view{position:relative;min-height:440px;height:min(62vh,560px);background:radial-gradient(ellipse at 50% 45%,#1c2025 0%,#121417 70%);cursor:grab}
 .dp-view:active{cursor:grabbing}
-.dp-view canvas{width:100%;height:100%;display:block}
-.dp-view::after{content:"Cargando 3D…";position:absolute;inset:0;display:grid;place-items:center;font:600 12px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.dp-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dp-view::after{content:"Cargando modelo…";position:absolute;inset:0;display:grid;place-items:center;font:500 12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);pointer-events:none}
 .ready .dp-view::after{content:none}
 .error .dp-view::after{content:"No se pudo cargar el 3D en este equipo."}
 .dp-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.dp-tag{position:absolute;left:0;top:0;margin:-13px 0 0 -9px;font:600 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;background:rgba(6,10,14,.82);color:var(--fg);border:1px solid rgba(61,240,255,.45);padding:7px 9px 7px 22px;white-space:nowrap;transition:opacity .25s;opacity:0;backdrop-filter:blur(6px)}
-.dp-tag::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;background:var(--cy);border-radius:50%;box-shadow:0 0 10px var(--cy)}
-.dp-tag.r{margin-left:9px;padding:7px 22px 7px 9px}
+.dp-tag{position:absolute;left:0;top:0;margin:-12px 0 0 -6px;font:500 12px/1 var(--f);background:rgba(16,18,20,.9);color:var(--fg);border:1px solid var(--line2);border-radius:4px;padding:6px 8px 6px 18px;white-space:nowrap;transition:opacity .25s;opacity:0}
+.dp-tag::before{content:"";position:absolute;left:7px;top:50%;width:5px;height:5px;margin-top:-2.5px;background:var(--acc)}
+.dp-tag.r{margin-left:6px;padding:6px 18px 6px 8px}
 .dp-tag.r::before{left:auto;right:7px}
-.dp-ui{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:16px;align-items:end;pointer-events:none}
-.dp-ui>*{pointer-events:auto}
-.dp-tabs{display:flex;gap:4px;padding:5px;border:1px solid var(--line2);border-radius:999px;background:rgba(6,10,14,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:max-content;max-width:100%;overflow-x:auto}
-.dp-tabs button{border:0;background:transparent;cursor:pointer;padding:12px 16px;border-radius:999px;font:600 12px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap;transition:color .2s,background .3s}
-.dp-tabs button span{color:var(--dim);margin-right:6px}
-.dp-tabs button:hover{color:var(--fg)}
-.dp-tabs button[aria-pressed="true"]{background:var(--cy);color:#001014}
-.dp-tabs button[aria-pressed="true"] span{color:#00384a}
-.dp-box{border:1px solid var(--line2);border-radius:16px;background:rgba(6,10,14,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:16px 18px}
-.dp-desc{color:#c3ccd7;font-size:15px;min-height:3.1em}
-.dp-range{display:block;margin-top:12px}
-.dp-range .lbls{display:flex;justify-content:space-between;font:600 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--cy) var(--v,0%),var(--line2) var(--v,0%))}
-input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
-input[type=range]::-moz-range-progress{height:2px;background:var(--cy)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--cy);box-shadow:0 0 14px var(--cy)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--cy);box-shadow:0 0 14px var(--cy)}
-.lab .note{position:absolute;top:16px;right:18px;color:var(--dim);font:400 10px/1.4 var(--m);letter-spacing:.1em;text-transform:uppercase;max-width:260px;text-align:right;pointer-events:none}
-.lab .hint{position:absolute;top:16px;left:18px;color:var(--mute);display:flex;gap:8px;align-items:center;pointer-events:none}
+.dp-side{border-left:1px solid var(--line);padding:18px;display:grid;gap:16px;align-content:start;background:var(--panel2)}
+.dp-tabs{display:grid;gap:6px}
+.dp-tabs button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:transparent;border-radius:7px;padding:11px 12px;cursor:pointer;font:500 14.5px/1.2 var(--f);color:var(--fg2);transition:border-color .2s,background .2s}
+.dp-tabs button span{font:500 11px/1 var(--m);color:var(--dim)}
+.dp-tabs button:hover{border-color:var(--line2)}
+.dp-tabs button[aria-pressed="true"]{border-color:var(--acc);background:rgba(255,106,43,.08);color:var(--fg)}
+.dp-tabs button[aria-pressed="true"] span{color:var(--acc)}
+.dp-desc{color:var(--fg2);font-size:14.5px;min-height:4.8em}
+.dp-range{display:grid;gap:6px;font:500 11px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.dp-range .l{display:flex;justify-content:space-between}
+.dp-side .note{font-size:12.5px;color:var(--dim)}
 
-/* antes / después */
-.ab{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1200/747;max-height:78vh;width:100%;--x:50%;user-select:none;background:#111}
+/* sin plano + checklist */
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ab{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);aspect-ratio:1200/747;width:100%;--x:50%;user-select:none;background:#111}
 .ab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ab .bf{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ab .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--cy);box-shadow:0 0 18px var(--cy),0 0 4px var(--cy)}
-.ab .kn{position:absolute;top:50%;left:var(--x);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(6,10,14,.75);border:1px solid var(--cy);display:grid;place-items:center;color:var(--cy);font:600 14px/1 var(--m);box-shadow:0 0 30px rgba(61,240,255,.4);backdrop-filter:blur(6px);pointer-events:none}
+.ab .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--acc)}
+.ab .kn{position:absolute;top:50%;left:var(--x);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#160700;font:600 14px/1 var(--m);pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .ab input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ab .tg{position:absolute;top:16px;font:600 11px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:999px;background:rgba(6,10,14,.75);border:1px solid var(--line2);pointer-events:none}
-.ab .tg.a{left:16px}.ab .tg.b{right:16px;color:var(--hot2);border-color:rgba(255,179,71,.4)}
-
-/* números */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
-.nums div{padding:clamp(28px,4vw,56px) clamp(16px,2vw,28px);border-right:1px solid var(--line);display:grid;gap:10px}
-.nums div:last-child{border-right:0}
-.nums b{font:900 clamp(48px,6.5vw,104px)/.85 var(--f);font-stretch:125%;letter-spacing:-.05em}
-.nums b sup{font-size:.4em;color:var(--cy);vertical-align:top;margin-left:2px}
-.nums span{color:var(--mute);font-size:14px}
+.ab .tg{position:absolute;bottom:12px;font:500 11px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;border-radius:4px;background:rgba(12,13,14,.82);color:var(--fg2);pointer-events:none}
+.ab .tg.a{left:12px}.ab .tg.b{right:12px}
+.check{list-style:none;margin:20px 0 0;padding:0;display:grid;border-top:1px solid var(--line)}
+.check li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg2)}
+.check li b{font:500 12px/22px var(--m);color:var(--acc)}
+.check li span{color:var(--mute)}
+.fmts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.fmts span{font:500 11.5px/1 var(--m);color:var(--fg2);border:1px solid var(--line2);border-radius:4px;padding:6px 8px}
 
 /* trabajos */
-.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.work{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#16202b 0%,var(--panel) 70%);aspect-ratio:4/5;cursor:pointer;padding:0;text-align:left;display:block;width:100%;transition:border-color .4s,transform .6s var(--ease)}
-.work:hover{border-color:rgba(61,240,255,.5);transform:translateY(-6px)}
-.work .wi{position:absolute;inset:12% 10% 30%;display:flex;align-items:center;justify-content:center}
-.work .wi img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6));transition:transform .9s var(--ease)}
-.work:hover .wi img{transform:scale(1.08) rotate(-3deg)}
-.work .wc{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:4px}
-.work .wc b{font:800 19px/1.1 var(--f);font-stretch:112%}
+.shead>.filt{display:inline-flex;gap:0;border:1px solid var(--line2);border-radius:7px;overflow:hidden;justify-self:end}
+.filt button{border:0;background:transparent;padding:8px 14px;cursor:pointer;font:500 13.5px/1 var(--f);color:var(--mute);border-right:1px solid var(--line)}
+.filt button:last-child{border-right:0}
+.filt button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--fg)}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.work{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);cursor:pointer;padding:0;text-align:left;display:grid;grid-template-rows:auto auto;transition:border-color .25s}
+.work:hover{border-color:var(--line2)}
+.work .wi{display:block;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 40%,#22262b 0%,#16181b 75%);position:relative}
+.work .wi img{position:absolute;left:12%;top:10%;width:76%;height:80%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.work:hover .wi img{transform:scale(1.05)}
+.work .wc{display:grid;padding:12px 14px 14px;gap:2px;border-top:1px solid var(--line)}
+.work .wc b{font-weight:500;font-size:15px}
 .work .wc span{color:var(--mute);font-size:13.5px}
-.work .tg{position:absolute;top:14px;left:14px;font:600 10px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mute)}
-.work .tg.t{color:#001014;background:var(--cy);border-color:var(--cy)}
-.work.w2{grid-column:span 2;aspect-ratio:auto}
-.works-note{color:var(--dim);font:400 11px/1.5 var(--m);letter-spacing:.08em;text-transform:uppercase;margin-top:18px}
+.work .tg{position:absolute;top:10px;left:10px;font:500 10.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;background:rgba(12,13,14,.8);color:var(--mute)}
+.work .tg.t{color:#160700;background:var(--acc)}
+.work[hidden]{display:none}
+.wnote{color:var(--dim);font-size:13px;margin-top:14px}
 
 /* contacto */
-.contact{padding:min(18vh,170px) 0 min(12vh,110px);overflow:hidden}
-.contact::before{content:"";position:absolute;left:50%;top:0;width:1200px;height:700px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0%,rgba(61,240,255,.12),transparent 60%);pointer-events:none}
-.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,80px);align-items:start}
-.ct h2{font-size:clamp(48px,7.4vw,124px)}
-.ct h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--cy)}
-.ct .lead{color:#b9c3cf;font-size:18px;max-width:26em;margin-top:26px}
-.direct{margin-top:40px;display:grid;border-top:1px solid var(--line)}
-.direct a,.direct div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),color .3s}
-.direct a:hover{padding-left:10px;color:var(--cy)}
-.direct .mono{color:var(--dim);font-size:11px}
-.direct b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
-.direct i{font-style:normal;color:var(--cy)}
-form{position:relative;border:1px solid var(--line2);border-radius:22px;background:rgba(13,18,24,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.direct{display:grid;margin-top:26px;border-top:1px solid var(--line)}
+.direct a,.direct div{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.direct a:hover b{color:var(--acc)}
+.direct .k{font:500 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.direct b{font-weight:500;overflow-wrap:anywhere;transition:color .2s}
+.direct i{font-style:normal;color:var(--dim)}
+form{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form .full{grid-column:1/-1}
-.fld{position:relative;display:block}
-.fld input,.fld textarea{width:100%;background:rgba(255,255,255,.025);border:1px solid var(--line2);border-radius:12px;color:var(--fg);font:400 16px/1.4 var(--f);padding:24px 14px 10px;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
-.fld textarea{min-height:120px;resize:vertical}
-.fld span{position:absolute;left:15px;top:17px;color:var(--mute);font-size:15px;pointer-events:none;transition:transform .25s var(--ease),font-size .25s,color .25s,top .25s;transform-origin:0 0}
-.fld input:focus,.fld textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(61,240,255,.14),0 0 24px -6px rgba(61,240,255,.5);background:rgba(61,240,255,.03)}
-.fld input:focus+span,.fld input:not(:placeholder-shown)+span,.fld textarea:focus+span,.fld textarea:not(:placeholder-shown)+span{top:8px;font-size:11px;color:var(--cy);letter-spacing:.06em}
-.drop{position:relative;display:grid;place-items:center;gap:6px;text-align:center;border:1px dashed rgba(61,240,255,.35);border-radius:14px;padding:22px 16px;cursor:pointer;transition:background .25s,border-color .25s}
-.drop:hover,.drop.over{background:rgba(61,240,255,.06);border-color:var(--cy)}
+form .ft{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+form .ft p{color:var(--dim);font-size:13px}
+.fld{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.fld input,.fld textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:7px;color:var(--fg);font:400 15.5px/1.4 var(--f);padding:11px 12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,106,43,.15)}
+.drop{position:relative;display:flex;align-items:center;gap:14px;border:1px dashed var(--line2);border-radius:8px;padding:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.drop:hover,.drop.over{background:rgba(255,106,43,.05);border-color:var(--acc)}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.drop b{font-weight:600}
-.drop small{color:var(--mute);font-size:13px}
+.drop svg{width:22px;height:22px;color:var(--acc);flex:none}
+.drop b{font-weight:500;font-size:14.5px;display:block}
+.drop small{color:var(--mute);font-size:12.5px}
 .drop small.err{color:#ff7b6b}
-.drop svg{width:26px;height:26px;color:var(--cy)}
-form .btn{width:100%;justify-content:center}
-.thanks{display:none;color:var(--cy);font-weight:600}
+.thanks{display:none;color:var(--acc);font-weight:500}
 .thanks.show{display:block}
 
 /* pie */
-footer{border-top:1px solid var(--line);padding:56px 0 calc(28px + env(safe-area-inset-bottom,0px));overflow:hidden}
-.fwm{display:inline-block;font:900 120px/.78 var(--f);font-stretch:125%;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(150,210,255,.18);white-space:nowrap;margin-bottom:36px;background:linear-gradient(90deg,var(--cy),var(--hot));-webkit-background-clip:text;background-clip:text;background-size:0% 100%;background-repeat:no-repeat;transition:background-size 1.4s var(--ease)}
-.fwm:hover,.fwm.in{background-size:100% 100%}
-.frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute)}
-.frow a:hover{color:var(--cy)}
+footer{border-top:1px solid var(--line);padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer img{height:28px;width:auto;margin-bottom:12px}
+footer h4{margin:0 0 10px;font:500 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:var(--fg)}
+.copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-/* WhatsApp flotante */
-.wa{position:fixed;z-index:60;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 0 0 0 rgba(37,211,102,.5),0 12px 30px -6px rgba(37,211,102,.6);animation:wap 2.4s infinite;transition:transform .3s var(--ease)}
-.wa:hover{transform:scale(1.08)}
-.wa svg{width:30px;height:30px}
-@keyframes wap{70%{box-shadow:0 0 0 16px rgba(37,211,102,0),0 12px 30px -6px rgba(37,211,102,.6)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 12px 30px -6px rgba(37,211,102,.6)}}
+/* WhatsApp flotante (solo celular) */
+.wa{display:none;position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;place-items:center;background:var(--ok);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.wa svg{width:28px;height:28px}
+
+/* aparición suave */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 
 /* foto grande */
-dialog{border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:18px;padding:12px;max-width:min(1100px,94vw);max-height:92vh}
-dialog::backdrop{background:rgba(3,5,8,.86);backdrop-filter:blur(6px)}
-dialog img{max-height:76vh;width:auto;margin:0 auto;border-radius:10px}
-dialog p{padding:12px 4px 2px;color:var(--mute)}
-dialog .x{float:right;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font:600 11px/1 var(--m);letter-spacing:.12em;margin-bottom:10px}
+dialog{border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:var(--r);padding:10px;max-width:min(1100px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(5,6,7,.85)}
+dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 4px 10px;color:var(--fg2);font-size:14px}
 
-/* ===== RESPONSIVO ===== */
-@media (max-width:1080px){
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"mad mad" "alu i3d" "noy noy" "pla pla" "cad epo" "tel tel"}
-  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ct{grid-template-columns:minmax(0,1fr)}
-  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nums div:nth-child(2){border-right:0}
-  .nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .hud{width:260px}
+/* menú celular */
+.mmenu{display:none}
+
+@media (max-width:1060px){
+  .hdr nav{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "v" "m";gap:24px}
+  .extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps li:nth-child(3){border-right:0}
+  .steps li:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .lab{grid-template-columns:minmax(0,1fr)}
+  .dp-side{border-left:0;border-top:1px solid var(--line)}
+  .dp-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dp-tabs button{justify-content:center;flex-direction:column;gap:5px;text-align:center;padding:10px 4px;font-size:13px}
+  .two,.ct{grid-template-columns:minmax(0,1fr)}
+  .works{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .burger{display:inline-flex}
+  .mmenu{display:block;position:fixed;z-index:49;left:0;right:0;top:64px;background:rgba(12,13,14,.98);border-bottom:1px solid var(--line);padding:8px max(24px,env(safe-area-inset-left,0px)) 20px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .menu-open .mmenu{opacity:1;transform:none;pointer-events:auto}
+  .mmenu a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}
 }
-@media (max-width:760px){
-  body{font-size:16px}
-  .nav nav{display:none}
-  .burger{display:block}
-  .nav .logo img{height:28px}
-  .hero{height:200vh}
-  .h3d{inset:8% 0 34% 0}
-  .h3d::after{background:radial-gradient(ellipse 70% 60% at 50% 50%,transparent 45%,var(--bg) 100%)}
-  .hui{padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:18px}
-  .htop .hide-m{display:none}
-  .hmain{gap:18px}
-  .h1{font-size:clamp(46px,15vw,76px)}
-  .hsub{font-size:16px}
-  .btn{height:52px;padding:0 20px;font-size:14.5px}
-  .hud{left:max(20px,env(safe-area-inset-left,0px));right:auto;top:calc(120px + env(safe-area-inset-top,0px));bottom:auto;width:auto;padding:10px 12px;gap:6px;grid-template-columns:auto auto;align-items:center;column-gap:16px}
-  .hud .r.x,.hud .bar{display:none}
-  .hud .pct{font-size:28px;grid-column:2;grid-row:1/3}
-  .hud .pct small{display:none}
-  .hbot .drag-hint{display:none}
-  .done-badge{display:none}
-  .hbot{padding-right:0}
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .hdr .wrap{gap:12px}
+  .hdr .logo img{height:26px}
+  .hdr .act .q{display:none}
+  .lead{font-size:16px}
+  .vp-gl{aspect-ratio:1/1}
+  .vp-bar{padding:8px}
+  .seg button{padding:7px 9px;font-size:12px}
+  .vp-foot .env{width:100%}
+  .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div.f{padding:16px 12px 16px 0;padding-left:0;border-right:0}
+  .facts div.f:nth-child(odd){border-right:1px solid var(--line)}
+  .facts div.f:nth-child(even){padding-left:14px}
+  .facts div.f:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .shead{grid-template-columns:minmax(0,1fr)}
-  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-auto-rows:minmax(230px,auto)}
-  .bento .card{grid-area:auto;padding:20px}
-  .bento .card .pic{width:44%;right:4%;top:18%}
-  .bento .c-i3d .pic,.bento .c-pla .pic{width:52%;top:30%}
-  .bento .card p{max-width:56%}
-  .c-mad h3,.c-pla h3{font-size:44px}
-  .sec{padding:96px 0}
-  .proc .pin{position:static;height:auto;padding:min(14vh,110px) 0}
-  .proc{height:auto!important}
-  .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding-right:20px;padding-bottom:10px;scrollbar-width:none}
-  .track::-webkit-scrollbar{display:none}
-  .step{scroll-snap-align:center;height:440px}
-  .rail{display:none}
-  .dp-view{height:62vh;min-height:380px}
-  .dp-ui{position:static;grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}
-  .dp-tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px}
-  .dp-tabs button{padding:9px 2px;font-size:10px;letter-spacing:.02em;border-radius:10px;white-space:normal;line-height:1.15}
+  .shead p.lead{justify-self:start}
+  .mrow{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start}
+  .mrow.hd{display:none}
+  .mrow .thumb{width:64px;height:56px;grid-row:span 3}
+  .mrow .use,.mrow .det{font-size:14px}
+  .extra{grid-template-columns:minmax(0,1fr)}
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:0;gap:10px;border-radius:0;scrollbar-width:none;margin-right:calc(-1 * max(18px,env(safe-area-inset-right,0px)))}
+  .steps::-webkit-scrollbar{display:none}
+  .steps li{flex:0 0 72%;scroll-snap-align:start;border:1px solid var(--line)!important;border-radius:var(--r)}
+  .real{grid-template-columns:minmax(0,1fr)}
+  .dp-view{height:56vh;min-height:340px}
+  .dp-tabs button{font-size:12px}
   .dp-tabs button span{display:none}
-  .lab .note{display:none}
-  .ab .kn{width:48px;height:48px;margin:-24px 0 0 -24px}
-  .works{gap:10px}
-  .work .wc b{font-size:16px}
+  .shead>.filt{justify-self:start}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .work .wc span{display:none}
-  .work.w2{grid-column:span 2}
   form{grid-template-columns:minmax(0,1fr)}
   .direct a,.direct div{grid-template-columns:minmax(0,1fr) auto}
-  .direct .mono{grid-column:1/-1}
-  .say{padding:min(16vh,120px) 0 min(12vh,90px)}
+  .direct .k{grid-column:1/-1;margin-bottom:-6px}
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .wrap>div:first-child{grid-column:1/-1}
+  .wa{display:grid}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
   html{scroll-behavior:auto}
-  [data-r]{opacity:1;transform:none}
-  .split .w>i{transform:none}
+  .rv{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
 
-<div class="loader" aria-hidden="true">
-  <div class="in">
-    <div class="row"><b>RyM</b><span class="mono k" id="ldn">000</span></div>
-    <div class="bar"><i id="ldb"></i></div>
-    <div class="row mono" style="color:var(--mute)"><span>Modelería industrial</span><span id="ldt">Cargando plano</span></div>
-  </div>
-</div>
-<div class="grain" aria-hidden="true"></div>
-<div class="prog" aria-hidden="true"></div>
-<div class="cur" aria-hidden="true"></div><div class="cur-r" aria-hidden="true"><span>GIRAR</span></div>
-
-<header class="nav" id="nav">
+<header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="RyM Servicios, inicio"><img src="img/logo-blanco.svg" alt="RyM Servicios · Modelería industrial" width="151" height="34"></a>
+    <a class="logo" href="#inicio" aria-label="RyM Servicios, inicio"><img src="img/logo-blanco.svg" alt="RyM Servicios · Modelería industrial" width="134" height="30"></a>
     <nav aria-label="Secciones">
-      <a href="#servicios" data-scr>Servicios</a>
-      <a href="#proceso" data-scr>Proceso</a>
-      <a href="#despiece" data-scr>3D</a>
-      <a href="#trabajos" data-scr>Trabajos</a>
-      <a class="cta" href="#contacto">Cotizar</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#despiece">Despiece 3D</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" id="burger"><i></i><i></i></button>
+    <div class="act" style="margin-left:auto">
+      <a class="btn sm ico" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+      <a class="btn sm pri q" href="#contacto">Pedir cotización</a>
+      <button class="btn sm ico burger" type="button" id="burger" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
   </div>
 </header>
 <div class="mmenu" id="mmenu">
-  <a href="#servicios"><small>01</small>Servicios</a>
-  <a href="#proceso"><small>02</small>Proceso</a>
-  <a href="#despiece"><small>03</small>Despiece 3D</a>
-  <a href="#trabajos"><small>04</small>Trabajos</a>
-  <a href="#contacto"><small>05</small>Cotizar</a>
-  <p class="mono">+54 9 3564 47-6372<br>rymservicios.sf@gmail.com<br>San Francisco · Córdoba</p>
+  <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#despiece">Despiece 3D</a><a href="#trabajos">Trabajos</a><a href="#contacto">Pedir cotización</a>
 </div>
 
-<main>
-<!-- ===== PORTADA: la válvula se llena de metal al bajar ===== -->
-<section class="hero" id="inicio">
-  <div class="hero-pin" id="heroPin">
-    <div class="h3d" id="h3d" aria-label="Cuerpo de válvula en 3D: pasa de plano a metal" role="img"></div>
-    <div class="bp" id="bp" aria-hidden="true"></div>
-    <span class="done-badge" aria-hidden="true">● Pieza lista</span>
-    <div class="hud" aria-hidden="true">
-      <div class="r x"><span>Pieza</span><b>Cuerpo de válvula</b></div>
-      <div class="r"><span>Estado</span><b class="st" id="hSt">Plano CAD</b></div>
-      <div class="r x"><span>Nivel de colada</span><b><span id="hMm">0,0</span> mm</b></div>
-      <div class="bar" id="hBar"><i></i></div>
-      <div class="pct"><span id="hPct">0</span><small>% metal</small></div>
+<main id="inicio">
+<!-- ===== PORTADA ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="htxt">
+      <p class="lbl"><i></i>Modelería industrial · San Francisco, Córdoba</p>
+      <h1>Modelos y cajas de noyo para fundición.</h1>
+      <p class="lead">Partimos de un plano, un croquis o la pieza original, aunque esté rota, y entregamos el herramental listo para moldear: en madera, aluminio, resina epoxi, telgopor o impresión 3D.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#contacto">Pedir cotización <span class="ar">→</span></a>
+        <a class="btn" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp</a>
+      </div>
     </div>
-    <div class="hui">
-      <div class="wrap">
-        <div class="htop mono fade-up"><span><i class="dot"></i>San Francisco · Córdoba</span><span class="hide-m">Más de 40 años en modelería</span></div>
-        <div></div>
-        <div class="hmain">
-          <h1 class="h1"><span class="l"><span class="o">Del plano</span></span><span class="l"><span>al <span class="g">metal.</span></span></span></h1>
-          <p class="hsub fade-up">Modelos y cajas de noyo para fundición, <b>listos para producir.</b></p>
-          <div class="ctas fade-up">
-            <a class="btn pri mag" href="#contacto">Cotizar una pieza <span class="ar">→</span></a>
-            <a class="btn mag" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp</a>
-          </div>
-        </div>
-        <div class="hbot mono fade-up"><span class="cue"><i></i>Baje para colar</span><span class="drag-hint">Arrastre la pieza para girarla ↻</span></div>
+      <div class="hmk">
+        <p class="muted" style="font-size:13.5px">Hacemos modelos para</p>
+        <div class="makes"><span>Válvulas</span><span>Bombas de agua y de freno</span><span>Compresores</span><span>Poleas</span><span>Sinfines</span><span>Placas multifigura</span><span>Noyos shell molding</span><span>Piezas especiales</span></div>
+      </div>
+
+    <div class="vp" id="viewer" aria-label="Visor 3D de un cuerpo de válvula: cambie entre plano, metal y corte">
+      <div class="vp-bar">
+        <div class="seg" role="group" aria-label="Modo"><button type="button" data-mode="plano" aria-pressed="false">Plano</button><button type="button" data-mode="metal" aria-pressed="true">Metal</button><button type="button" data-mode="corte" aria-pressed="false">Corte</button></div>
+        <div class="seg" role="group" aria-label="Vista"><button type="button" data-view="iso" aria-pressed="true">Iso</button><button type="button" data-view="frente" aria-pressed="false">Frente</button><button type="button" data-view="planta" aria-pressed="false">Planta</button><button type="button" data-view="lateral" aria-pressed="false">Lateral</button></div>
+      </div>
+      <div class="vp-gl">
+        <div class="vp-dims"></div>
+        <div class="vp-hud">Ejemplo · cuerpo de válvula<br>Vista <b data-ro="view">ISO</b></div>
+        <svg class="vp-triad" viewBox="0 0 48 48" aria-hidden="true">
+          <g data-ax="x"><line x1="24" y1="24" x2="41" y2="24" stroke="#ff6a5a"/><text x="45" y="27" fill="#ff6a5a">X</text></g>
+          <g data-ax="y"><line x1="24" y1="24" x2="24" y2="7" stroke="#7bd88f"/><text x="24" y="5" fill="#7bd88f">Y</text></g>
+          <g data-ax="z"><line x1="24" y1="24" x2="14" y2="34" stroke="#6fb6ff"/><text x="11" y="38" fill="#6fb6ff">Z</text></g>
+        </svg>
+      </div>
+      <div class="vp-foot">
+        <label>Colada <input type="range" data-colada min="0" max="100" value="0" aria-label="Nivel de colada"><b data-ro="pct">0%</b></label>
+        <span class="env">Envolvente <b data-ro="dims">—</b></span>
+        <button type="button" class="tbtn" data-dims aria-pressed="true">Cotas</button>
       </div>
     </div>
   </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="f"><b>+40 años</b><span>en modelería industrial</span></div>
+      <div class="f"><b>SolidWorks · Inventor</b><span>diseño 3D propio</span></div>
+      <div class="f"><b>STEP, STL, DWG, DXF</b><span>también PDF, fotos o croquis</span></div>
+      <div class="f"><b>Visitas en la zona</b><span>o videollamada</span></div>
+    </div>
+  </div>
 </section>
-
-<!-- ===== FRASE ===== -->
-<div class="say">
-  <div class="wrap">
-    <span class="mono">// Cómo trabajamos</span>
-    <p id="say">Usted trae la pieza, un croquis o un archivo 3D. Nosotros le entregamos <span class="k">el modelo listo para moldear.</span></p>
-  </div>
-</div>
-
-<!-- ===== CINTAS ===== -->
-<div class="tape" aria-hidden="true">
-  <div class="skew" id="skew">
-    <div class="row"><span>Madera</span><span>Aluminio</span><span>Resina epoxi</span><span>Telgopor</span><span>Impresión 3D</span><span>Madera</span><span>Aluminio</span><span>Resina epoxi</span><span>Telgopor</span><span>Impresión 3D</span></div>
-    <div class="row rev"><span>Válvulas</span><span>Bombas</span><span>Compresores</span><span>Poleas</span><span>Sinfines</span><span>Placas multifigura</span><span>Shell molding</span><span>Piezas únicas</span><span>Válvulas</span><span>Bombas</span><span>Compresores</span><span>Poleas</span><span>Sinfines</span><span>Placas multifigura</span><span>Shell molding</span><span>Piezas únicas</span></div>
-  </div>
-</div>
 
 <!-- ===== SERVICIOS ===== -->
 <section class="sec" id="servicios">
   <div class="wrap">
-    <div class="shead">
-      <div><p class="mono">01 · Servicios</p><h2 class="split" data-split>La técnica justa para cada pieza.</h2></div>
-      <p class="side" data-r>Según la cantidad, el tamaño y el plazo, elegimos el material que conviene.</p>
+    <div class="shead rv">
+      <div><p class="lbl"><i></i>Servicios</p><h2>El material según la cantidad y el uso.</h2></div>
+      <p class="lead">Si no sabe cuál conviene, lo definimos juntos con la pieza y la cantidad a producir.</p>
     </div>
-    <div class="bento">
-      <article class="card c-mad" data-r><div class="top"><span>01 / Madera</span><b>Producción media</b></div><img class="pic" src="img/x/b_madera.webp" alt="" loading="lazy" width="620" height="572"><div><h3>Madera</h3><p>Madera de calidad, laqueada y con portadas. El clásico que no falla.</p></div></article>
-      <article class="card c-alu" data-r><div class="top"><span>02</span><b>Alta producción</b></div><img class="pic" src="img/x/modelo-aluminio.webp" alt="" loading="lazy" width="611" height="596"><div><h3>Aluminio</h3><p>No se deforma. Aguanta el moldeo en serie.</p></div></article>
-      <article class="card c-i3d" data-r><div class="top"><span>03</span><b>Rápido</b></div><img class="pic" src="img/x/impresos-3d.webp" alt="" loading="lazy" width="721" height="290"><div><h3>Impresión 3D</h3><p>Desarrollos y reposiciones en días.</p></div></article>
-      <article class="card c-noy" data-r><div class="top"><span>04</span><b>También shell molding</b></div><img class="pic" src="img/x/caja-noyo-valvula.webp" alt="" loading="lazy" width="725" height="571"><div><h3>Cajas<br>de noyo</h3><p>En madera o fundición mecanizada.</p></div></article>
-      <article class="card c-pla" data-r><div class="top"><span>05</span><b>Moldeo en serie</b></div><img class="pic" src="img/x/placa-modelo.webp" alt="" loading="lazy" width="732" height="388"><div><h3>Placas modelo</h3><p>Varias figuras por placa, en aluminio o impresas.</p></div></article>
-      <article class="card c-cad" data-r><div class="top"><span>06</span><b>CAD</b></div><img class="pic" src="img/x/b_cad.webp" alt="" loading="lazy" width="620" height="572"><div><h3>Diseño 3D</h3><p>Desde un croquis o la pieza rota.</p><div class="chips"><span>SolidWorks</span><span>Inventor</span></div></div></article>
-      <article class="card c-epo" data-r><div class="top"><span>07</span><b>Estable</b></div><span class="big-word" aria-hidden="true">EPX</span><div><h3>Resina epoxi</h3><p>Resiste el desgaste del moldeo.</p></div></article>
-      <article class="card c-tel" data-r><div class="top"><span>08</span><b>Uso único</b></div><span class="big-word" aria-hidden="true">EPS</span><div><h3>Telgopor</h3><p>Para piezas grandes o unitarias.</p></div></article>
+    <div class="mat rv">
+      <div class="mrow hd"><span></span><span>Material</span><span>Conviene para</span><span>Características</span></div>
+      <div class="mrow"><div class="thumb"><img src="img/x/b_madera.webp" alt="" loading="lazy" width="620" height="572"></div><h3>Madera</h3><p class="use">Producción intermedia</p><p class="det">Madera de calidad, laqueada, portadas en negro.</p></div>
+      <div class="mrow"><div class="thumb"><img src="img/x/modelo-aluminio.webp" alt="" loading="lazy" width="611" height="596"></div><h3>Aluminio</h3><p class="use">Alta producción</p><p class="det">No se deforma y resiste el moldeo en serie.</p></div>
+      <div class="mrow"><div class="thumb t">EPX</div><h3>Resina epoxi</h3><p class="use">Modelos y placas</p><p class="det">Estable y resistente al desgaste del moldeo.</p></div>
+      <div class="mrow"><div class="thumb"><img src="img/x/impresos-3d.webp" alt="" loading="lazy" width="721" height="290"></div><h3>Impresión 3D</h3><p class="use">Desarrollos y reposiciones rápidas</p><p class="det">Modelos y placas impresas, masilladas y pintadas.</p></div>
+      <div class="mrow"><div class="thumb t">EPS</div><h3>Telgopor</h3><p class="use">Piezas grandes o unitarias</p><p class="det">Modelo de uso único.</p></div>
+    </div>
+    <div class="extra">
+      <div class="card rv"><span class="n">CAJAS DE NOYO</span><h3>Para los huecos interiores</h3><p>En madera de calidad o fundición mecanizada. También para shell molding.</p></div>
+      <div class="card rv"><span class="n">PLACAS MODELO</span><h3>Varias figuras por placa</h3><p>En aluminio o impresas, para moldeo en serie.</p></div>
+      <div class="card rv"><span class="n">DISEÑO 3D</span><h3>Sin plano también</h3><p>Dibujamos la pieza desde un croquis, fotos o la muestra, aunque esté rota.</p></div>
+      <div class="card rv"><span class="n">FUNDICIÓN</span><h3>Coordinada</h3><p>Con fundiciones de la zona, o la que usted ya usa. Para mecanizar, le recomendamos talleres de confianza.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROCESO (horizontal) ===== -->
-<section class="proc" id="proceso">
-  <div class="pin">
-    <div class="wrap">
-      <div class="shead">
-        <div><p class="mono">02 · Proceso</p><h2 class="split" data-split>Del plano a la pieza.</h2></div>
-        <p class="side mono" style="color:var(--mute)"><span id="pnum">01</span> / 07</p>
-      </div>
-      <div class="rail" id="rail"><i></i></div>
+<!-- ===== PROCESO ===== -->
+<section class="sec alt" id="proceso">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><p class="lbl"><i></i>Proceso</p><h2>Del plano a la pieza, en seis pasos.</h2></div>
+      <p class="lead">Usted elige hasta dónde llegamos: el dibujo, el modelo listo para moldear o la pieza fundida.</p>
     </div>
-    <div class="track" id="track">
-      <article class="step"><span class="n">01</span><div class="im paper"><img src="img/plano.svg" alt="Plano de una brida" loading="eager" width="400" height="300"></div><div><h3>Nos trae la pieza</h3><p>Plano, croquis, foto o la pieza original, aunque esté rota.</p></div></article>
-      <article class="step"><span class="n">02</span><div class="im"><img src="img/x/b_cad.webp" alt="Brida dibujada en 3D" loading="eager" width="620" height="572"></div><div><h3>La dibujamos en 3D</h3><p>Usted la aprueba y le pasamos presupuesto y plazo.</p></div></article>
-      <article class="step"><span class="n">03</span><div class="im"><img src="img/x/b_partido.webp" alt="Modelo sobre el plano de partición, con la portada suelta" loading="eager" width="478" height="578"></div><div><h3>Diseñamos el modelo</h3><p>Plano de partición, portadas y ángulos de salida.</p></div></article>
-      <article class="step"><span class="n">04</span><div class="im"><img src="img/x/b_noyo.webp" alt="Caja de noyo abierta y noyo de arena" loading="eager" width="594" height="499"></div><div><h3>Caja de noyo</h3><p>Forma los huecos interiores de la pieza.</p></div></article>
-      <article class="step"><span class="n">05</span><div class="im"><img src="img/x/b_terminado.webp" alt="Modelo terminado con portadas en negro" loading="eager" width="525" height="554"></div><div><h3>Fabricación y control</h3><p>Lijado, laca, portadas en negro y control de medidas.</p></div></article>
-      <article class="step"><span class="n">06</span><div class="im"><img src="img/x/b_metal.webp" alt="Brida fundida" loading="eager" width="634" height="578"></div><div><h3>Colada</h3><p>Lo coordinamos con fundiciones de la zona.</p></div></article>
-      <article class="step real"><span class="n">07</span><div class="im"><img src="img/real/proceso-completo.jpg" alt="Pieza de muestra en 6 pasos: plano, modelo 3D, impresión 3D, modelo impreso, terminación y pieza en aluminio" loading="eager" width="1600" height="1360"></div><div><h3>Así queda, de verdad</h3><p>Fotos reales de una pieza de muestra hecha en el taller.</p></div></article>
+    <ol class="steps rv">
+      <li><div class="im paper"><img src="img/plano.svg" alt="Plano de una brida" loading="lazy" width="400" height="300"></div><span class="n">01</span><h3>Nos trae la pieza</h3><p>Plano, croquis, fotos o la pieza original.</p></li>
+      <li><div class="im"><img src="img/x/b_cad.webp" alt="Brida dibujada en 3D" loading="lazy" width="620" height="572"></div><span class="n">02</span><h3>Dibujo 3D</h3><p>Usted lo aprueba y le pasamos presupuesto y plazo.</p></li>
+      <li><div class="im"><img src="img/x/b_partido.webp" alt="Modelo sobre el plano de partición" loading="lazy" width="478" height="578"></div><span class="n">03</span><h3>Diseño del modelo</h3><p>Plano de partición, portadas y ángulos de salida.</p></li>
+      <li><div class="im"><img src="img/x/b_noyo.webp" alt="Caja de noyo y noyo de arena" loading="lazy" width="594" height="499"></div><span class="n">04</span><h3>Caja de noyo</h3><p>Forma los huecos interiores de la pieza.</p></li>
+      <li><div class="im"><img src="img/x/b_terminado.webp" alt="Modelo terminado con portadas en negro" loading="lazy" width="525" height="554"></div><span class="n">05</span><h3>Fabricación y control</h3><p>Lijado, laca, portadas y control de medidas.</p></li>
+      <li><div class="im"><img src="img/x/b_metal.webp" alt="Brida fundida" loading="lazy" width="634" height="578"></div><span class="n">06</span><h3>Moldeo y colada</h3><p>Coordinado con fundiciones de la zona.</p></li>
+    </ol>
+    <div class="real rv">
+      <p><b style="font-weight:500;color:var(--fg)">Fotos reales:</b> una pieza de muestra hecha en el taller, del plano al aluminio.</p>
+      <button class="btn sm" type="button" data-full="img/real/proceso-completo.jpg" data-cap="Pieza de muestra: plano, modelo 3D, impresión, terminación y pieza en aluminio">Ver las fotos</button>
     </div>
   </div>
 </section>
@@ -555,114 +469,105 @@ dialog .x{float:right;border:1px solid var(--line2);background:transparent;borde
 <!-- ===== DESPIECE 3D ===== -->
 <section class="sec" id="despiece">
   <div class="wrap">
-    <div class="shead">
-      <div><p class="mono">03 · Interactivo</p><h2 class="split" data-split>Desarme una válvula.</h2></div>
-      <p class="side" data-r>Del modelo a la pieza fundida, en cuatro etapas. Gírela y use la barra.</p>
+    <div class="shead rv">
+      <div><p class="lbl"><i></i>Despiece 3D</p><h2>Qué lleva una pieza fundida.</h2></div>
+      <p class="lead">Modelo, caja de noyo, molde y pieza. Gire el modelo y use la barra para armarlo y desarmarlo.</p>
     </div>
-    <div class="lab" id="despiece-app" data-r>
+    <div class="lab rv" id="despiece-app">
       <div class="dp-view"><div class="dp-labels"></div></div>
-      <span class="hint mono"><i class="dot"></i>Arrastre para girar</span>
-      <p class="note">Ejemplo ilustrativo: válvula genérica, no es pieza de un cliente.</p>
-      <div class="dp-ui">
+      <div class="dp-side">
         <div class="dp-tabs" role="group" aria-label="Etapas">
           <button type="button" data-stage="modelo" aria-pressed="true"><span>01</span>Modelo</button>
           <button type="button" data-stage="caja" aria-pressed="false"><span>02</span>Caja de noyo</button>
           <button type="button" data-stage="molde" aria-pressed="false"><span>03</span>Molde</button>
           <button type="button" data-stage="pieza" aria-pressed="false"><span>04</span>Pieza</button>
         </div>
-        <div class="dp-box">
-          <p class="dp-desc" data-desc="modelo">Copia de la pieza, partida en dos con espigas. Las portadas negras sostienen el noyo.</p>
-          <p class="dp-desc" data-desc="caja" hidden>Forma el noyo: el hueco interior de la pieza, hecho en arena.</p>
-          <p class="dp-desc" data-desc="molde" hidden>El modelo deja su huella en la arena. Se coloca el noyo y se cuela el metal.</p>
-          <p class="dp-desc" data-desc="pieza" hidden>La pieza fundida, hueca por dentro gracias al noyo.</p>
-          <label class="dp-range"><input id="dp-range" type="range" min="0" max="100" value="0" aria-label="Armar y desarmar"><span class="lbls"><span>Armado</span><span>Desarmado</span></span></label>
-        </div>
+        <p class="dp-desc" data-desc="modelo">Copia de la pieza, partida en dos mitades con espigas de centrado. Las portadas negras sostienen el noyo dentro del molde.</p>
+        <p class="dp-desc" data-desc="caja" hidden>En la caja de noyo se forma el noyo: un bloque de arena con la forma del hueco interior de la pieza.</p>
+        <p class="dp-desc" data-desc="molde" hidden>El modelo deja su huella en la arena. Se coloca el noyo, se cierran las dos mitades y se cuela el metal por el bebedero.</p>
+        <p class="dp-desc" data-desc="pieza" hidden>El cuerpo de la válvula fundido, hueco por dentro gracias al noyo.</p>
+        <label class="dp-range"><span class="l"><span>Armado</span><span>Desarmado</span></span><input id="dp-range" type="range" min="0" max="100" value="0" aria-label="Armar y desarmar"></label>
+        <p class="note">Ejemplo ilustrativo: válvula genérica, no es pieza de un cliente.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== ANTES / DESPUÉS ===== -->
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="shead">
-      <div><p class="mono">04 · Antes y después</p><h2 class="split" data-split>Del croquis a la pieza fundida.</h2></div>
-      <p class="side" data-r>No hace falta plano. Con un croquis o la muestra, alcanza.</p>
-    </div>
-    <div class="ab" id="ab" data-r>
+<!-- ===== SIN PLANO + PARA COTIZAR ===== -->
+<section class="sec alt">
+  <div class="wrap two">
+    <div class="ab rv" id="ab">
       <img src="img/r/despues.jpg" alt="Cuerpo de válvula ya fundido en hierro" width="1200" height="747" loading="lazy">
       <div class="bf"><img src="img/r/antes.jpg" alt="Croquis a mano del cuerpo de válvula con sus medidas" width="1200" height="747" loading="lazy"></div>
-      <span class="ln"></span><span class="kn" aria-hidden="true">‹ ›</span>
+      <span class="ln"></span><span class="kn" aria-hidden="true">↔</span>
       <span class="tg a">Croquis</span><span class="tg b">Pieza fundida</span>
       <input type="range" min="0" max="100" value="50" aria-label="Comparar croquis y pieza fundida">
     </div>
+    <div class="rv">
+      <p class="lbl"><i></i>Para cotizar</p>
+      <h2 style="margin-top:14px">No hace falta plano.</h2>
+      <ul class="check">
+        <li><b>01</b><div>Plano, croquis, fotos o la pieza <span>· aunque esté rota</span></div></li>
+        <li><b>02</b><div>Material de la pieza fundida <span>· hierro gris, nodular, aluminio…</span></div></li>
+        <li><b>03</b><div>Cantidad aproximada <span>· define el material del modelo</span></div></li>
+        <li><b>04</b><div>Fundición con la que trabaja <span>· si tiene; nos adaptamos</span></div></li>
+      </ul>
+      <div class="fmts"><span>STEP</span><span>STP</span><span>STL</span><span>DWG</span><span>DXF</span><span>PDF</span><span>JPG</span><span>PNG</span><span>WORD</span></div>
+    </div>
   </div>
 </section>
-
-<!-- ===== NÚMEROS ===== -->
-<div class="wrap">
-  <div class="nums" data-r>
-    <div><b data-count="40">0<sup>+</sup></b><span>años en modelería</span></div>
-    <div><b data-count="6">0</b><span>técnicas: madera, aluminio, epoxi, telgopor, 3D y fundición</span></div>
-    <div><b data-count="2">0</b><span>sistemas CAD: SolidWorks e Inventor</span></div>
-    <div><b data-count="8">0</b><span>formatos de archivo: STEP, STL, DWG, DXF, PDF y más</span></div>
-  </div>
-</div>
 
 <!-- ===== TRABAJOS ===== -->
 <section class="sec" id="trabajos">
   <div class="wrap">
-    <div class="shead">
-      <div><p class="mono">05 · Trabajos</p><h2 class="split" data-split>Hecho en el taller.</h2></div>
-      <p class="side" data-r>Toque una foto para verla en grande.</p>
+    <div class="shead rv">
+      <div><p class="lbl"><i></i>Trabajos</p><h2>Modelos, cajas y piezas.</h2></div>
+      <div class="filt" role="group" aria-label="Filtrar trabajos"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="t" aria-pressed="false">Del taller</button><button type="button" data-f="r" aria-pressed="false">Referencia</button></div>
     </div>
     <div class="works" id="gallery">
-      <button class="work w2" type="button" data-full="img/real/modelo-caja-noyo.jpg" data-r><span class="tg t">Taller</span><span class="wi"><img src="img/x/modelo-caja-noyo.webp" alt="Caja de noyo y modelo impreso en 3D" loading="lazy" width="909" height="819"></span><span class="wc"><b>Modelo y caja de noyo</b><span>Impresión 3D y madera</span></span></button>
-      <button class="work" type="button" data-full="img/real/modelo-terminado.jpg" data-r><span class="tg t">Taller</span><span class="wi"><img src="img/x/modelo-terminado.webp" alt="Modelo terminado y pintado" loading="lazy" width="492" height="802"></span><span class="wc"><b>Modelo terminado</b><span>Impreso, masillado y pintado</span></span></button>
-      <button class="work" type="button" data-full="img/real/pieza-aluminio.jpg" data-r><span class="tg t">Taller</span><span class="wi"><img src="img/x/pieza-aluminio.webp" alt="Pieza en aluminio fundida a partir del modelo" loading="lazy" width="508" height="801"></span><span class="wc"><b>Pieza en aluminio</b><span>Fundida desde el modelo</span></span></button>
-      <button class="work" type="button" data-full="img/real/modelo-palanca.jpg" data-r><span class="tg t">Taller</span><span class="wi"><img src="img/x/modelo-palanca.webp" alt="Modelo pintado con portadas en negro" loading="lazy" width="379" height="820"></span><span class="wc"><b>Modelo con portadas</b><span>Portadas de noyo en negro</span></span></button>
-      <button class="work" type="button" data-full="img/r/valvula.jpg" data-r><span class="tg">Referencia</span><span class="wi"><img src="img/x/valvula.webp" alt="Modelo de válvula de retención en madera laqueada" loading="lazy" width="685" height="545"></span><span class="wc"><b>Válvula de retención</b><span>Madera laqueada, con portadas</span></span></button>
-      <button class="work" type="button" data-full="img/r/carcasa-bomba.jpg" data-r><span class="tg">Referencia</span><span class="wi"><img src="img/x/carcasa-bomba.webp" alt="Modelo de carcasa de bomba" loading="lazy" width="569" height="537"></span><span class="wc"><b>Carcasa de bomba</b><span>Madera, con portadas</span></span></button>
-      <button class="work" type="button" data-full="img/r/caja-noyo-valvula.jpg" data-r><span class="tg">Referencia</span><span class="wi"><img src="img/x/caja-noyo-valvula.webp" alt="Caja de noyo de válvula" loading="lazy" width="725" height="571"></span><span class="wc"><b>Caja de noyo</b><span>Con espigas de centrado</span></span></button>
-      <button class="work" type="button" data-full="img/r/valvula-fundida.jpg" data-r><span class="tg">Referencia</span><span class="wi"><img src="img/x/valvula-fundida.webp" alt="Cuerpo de válvula fundido" loading="lazy" width="723" height="627"></span><span class="wc"><b>Cuerpo de válvula</b><span>La pieza ya fundida</span></span></button>
-      <button class="work" type="button" data-full="img/r/sinfin.jpg" data-r><span class="tg">Referencia</span><span class="wi"><img src="img/x/sinfin.webp" alt="Modelo de sinfín" loading="lazy" width="334" height="675"></span><span class="wc"><b>Sinfín</b><span>Modelo en madera</span></span></button>
-      <button class="work w2" type="button" data-full="img/r/placa-modelo.jpg" data-r><span class="tg">Referencia</span><span class="wi"><img src="img/x/placa-modelo.webp" alt="Placa modelo con varias figuras" loading="lazy" width="732" height="388"></span><span class="wc"><b>Placa modelo</b><span>Varias figuras por placa</span></span></button>
+      <button class="work rv" type="button" data-k="t" data-full="img/real/modelo-caja-noyo.jpg"><span class="wi"><span class="tg t">Taller</span><img src="img/x/modelo-caja-noyo.webp" alt="Caja de noyo y modelo impreso en 3D" loading="lazy" width="909" height="819"></span><span class="wc"><b>Modelo y caja de noyo</b><span>Impresión 3D y madera</span></span></button>
+      <button class="work rv" type="button" data-k="t" data-full="img/real/modelo-terminado.jpg"><span class="wi"><span class="tg t">Taller</span><img src="img/x/modelo-terminado.webp" alt="Modelo terminado y pintado" loading="lazy" width="492" height="802"></span><span class="wc"><b>Modelo terminado</b><span>Impreso, masillado y pintado</span></span></button>
+      <button class="work rv" type="button" data-k="t" data-full="img/real/pieza-aluminio.jpg"><span class="wi"><span class="tg t">Taller</span><img src="img/x/pieza-aluminio.webp" alt="Pieza en aluminio fundida a partir del modelo" loading="lazy" width="508" height="801"></span><span class="wc"><b>Pieza en aluminio</b><span>Fundida desde el modelo</span></span></button>
+      <button class="work rv" type="button" data-k="t" data-full="img/real/modelo-palanca.jpg"><span class="wi"><span class="tg t">Taller</span><img src="img/x/modelo-palanca.webp" alt="Modelo pintado con portadas en negro" loading="lazy" width="379" height="820"></span><span class="wc"><b>Modelo con portadas</b><span>Portadas de noyo en negro</span></span></button>
+      <button class="work rv" type="button" data-k="r" data-full="img/r/valvula.jpg"><span class="wi"><span class="tg">Referencia</span><img src="img/x/valvula.webp" alt="Modelo de válvula de retención" loading="lazy" width="685" height="545"></span><span class="wc"><b>Válvula de retención</b><span>Madera laqueada, con portadas</span></span></button>
+      <button class="work rv" type="button" data-k="r" data-full="img/r/carcasa-bomba.jpg"><span class="wi"><span class="tg">Referencia</span><img src="img/x/carcasa-bomba.webp" alt="Modelo de carcasa de bomba" loading="lazy" width="569" height="537"></span><span class="wc"><b>Carcasa de bomba</b><span>Madera, con portadas</span></span></button>
+      <button class="work rv" type="button" data-k="r" data-full="img/r/caja-noyo-valvula.jpg"><span class="wi"><span class="tg">Referencia</span><img src="img/x/caja-noyo-valvula.webp" alt="Caja de noyo de válvula" loading="lazy" width="725" height="571"></span><span class="wc"><b>Caja de noyo</b><span>Con espigas de centrado</span></span></button>
+      <button class="work rv" type="button" data-k="r" data-full="img/r/valvula-fundida.jpg"><span class="wi"><span class="tg">Referencia</span><img src="img/x/valvula-fundida.webp" alt="Cuerpo de válvula fundido" loading="lazy" width="723" height="627"></span><span class="wc"><b>Cuerpo de válvula</b><span>La pieza ya fundida</span></span></button>
     </div>
-    <p class="works-note">Las marcadas «Taller» son trabajos reales nuestros; el resto, imágenes de referencia. Por confidencialidad no mostramos planos de clientes.</p>
+    <p class="wnote">«Taller»: trabajos reales nuestros. «Referencia»: imágenes ilustrativas. Por confidencialidad no mostramos planos ni piezas de clientes.</p>
   </div>
 </section>
 
 <!-- ===== CONTACTO ===== -->
-<section class="contact" id="contacto">
+<section class="sec alt" id="contacto">
   <div class="wrap ct">
-    <div>
-      <p class="mono k" style="margin-bottom:18px">06 · Contacto</p>
-      <h2 class="split" data-split>¿Qué pieza <span class="o">necesita?</span></h2>
-      <p class="lead" data-r>Mándenos un plano, un croquis o una foto. Lo llamamos o coordinamos una videollamada; si está en la zona, lo visitamos.</p>
-      <div class="direct" data-r>
-        <a href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+54 9 3564 47-6372</b><i>↗</i></a>
-        <a href="mailto:rymservicios.sf@gmail.com"><span class="mono">Correo</span><b>rymservicios.sf@gmail.com</b><i>↗</i></a>
-        <div><span class="mono">Taller</span><b>Resistencia 234, San Francisco, Córdoba</b><i></i></div>
+    <div class="rv">
+      <p class="lbl"><i></i>Contacto</p>
+      <h2 style="margin-top:14px">Pedir cotización.</h2>
+      <p class="lead" style="margin-top:14px">Cuéntenos qué pieza necesita y adjunte lo que tenga. Lo llamamos o coordinamos una videollamada; si está en la zona, lo visitamos o lo recibimos en el taller.</p>
+      <div class="direct">
+        <a href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><span class="k">WhatsApp</span><b>+54 9 3564 47-6372</b><i>↗</i></a>
+        <a href="mailto:rymservicios.sf@gmail.com"><span class="k">Correo</span><b>rymservicios.sf@gmail.com</b><i>↗</i></a>
+        <div><span class="k">Taller</span><b>Resistencia 234, San Francisco, Córdoba</b><i></i></div>
       </div>
     </div>
-    <form id="form" action="https://formsubmit.co/rymservicios.sf@gmail.com" method="POST" enctype="multipart/form-data" data-r>
+    <form id="form" class="rv" action="https://formsubmit.co/rymservicios.sf@gmail.com" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="Nueva consulta desde la web de RyM Servicios">
       <input type="hidden" name="_cc" value="benjapiumetti10@gmail.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://benjapiumetti10-lang.github.io/RyM-Servicios/?enviado=1#contacto">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <label class="fld"><input name="Nombre" required autocomplete="name" placeholder=" "><span>Nombre</span></label>
-      <label class="fld"><input name="Empresa" autocomplete="organization" placeholder=" "><span>Empresa</span></label>
-      <label class="fld"><input name="Teléfono" type="tel" required autocomplete="tel" placeholder=" "><span>Teléfono</span></label>
-      <label class="fld"><input name="email" type="email" required autocomplete="email" placeholder=" "><span>Correo</span></label>
-      <label class="fld full"><textarea name="Consulta" placeholder=" "></textarea><span>Qué pieza necesita, material y cantidad</span></label>
+      <label class="fld">Nombre<input name="Nombre" required autocomplete="name"></label>
+      <label class="fld">Empresa<input name="Empresa" autocomplete="organization"></label>
+      <label class="fld">Teléfono<input name="Teléfono" type="tel" required autocomplete="tel"></label>
+      <label class="fld">Correo<input name="email" type="email" required autocomplete="email"></label>
+      <label class="fld full">Consulta<textarea name="Consulta" placeholder="Pieza, material y cantidad aproximada."></textarea></label>
       <label class="drop full" id="drop">
         <input id="adj" type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.step,.stp,.stl,.dwg,.dxf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <b>Suelte acá su plano o archivo 3D</b>
-        <small id="adjn">PDF, Word, JPG, PNG, STEP, STL, DWG o DXF · hasta 10 MB · opcional</small>
+        <span><b>Adjuntar plano, croquis, foto o archivo 3D</b><small id="adjn">Opcional · PDF, Word, JPG, PNG, STEP, STL, DWG o DXF · hasta 10 MB</small></span>
       </label>
-      <button class="btn pri full" type="submit">Enviar consulta <span class="ar">→</span></button>
+      <div class="ft full"><p>Respondemos por teléfono o correo.</p><button class="btn pri" type="submit">Enviar consulta <span class="ar">→</span></button></div>
       <p class="thanks full" id="gracias">Gracias. Recibimos su consulta y lo llamamos a la brevedad.</p>
     </form>
   </div>
@@ -671,188 +576,58 @@ dialog .x{float:right;border:1px solid var(--line2);background:transparent;borde
 
 <footer>
   <div class="wrap">
-    <div class="fwm" id="fwm" aria-hidden="true">RyM SERVICIOS</div>
-    <div class="frow mono">
-      <span>Modelería industrial · San Francisco, Córdoba</span>
-      <span>Resistencia 234 · rymservicios.sf@gmail.com</span>
-      <a href="#inicio">Volver arriba ↑</a>
-    </div>
+    <div><img src="img/logo-blanco.svg" alt="RyM Servicios" width="125" height="28"><p>Modelería industrial para fundición.<br>Resistencia 234, San Francisco, Córdoba.</p></div>
+    <div><h4>Secciones</h4><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#despiece">Despiece 3D</a><a href="#trabajos">Trabajos</a></div>
+    <div><h4>Contacto</h4><a href="https://wa.me/5493564476372" target="_blank" rel="noopener">WhatsApp +54 9 3564 47-6372</a><a href="mailto:rymservicios.sf@gmail.com">rymservicios.sf@gmail.com</a><a href="#contacto">Pedir cotización</a></div>
+    <div class="copy"><span>© 2026 RyM Servicios</span><span>San Francisco · Córdoba · Argentina</span></div>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
-<dialog id="lb"><button class="x" type="button" id="lbx">CERRAR ✕</button><img id="lbi" alt=""><p id="lbt"></p></dialog>
+<dialog id="lb"><div class="dh"><span id="lbt"></span><button class="btn sm" type="button" id="lbx">Cerrar</button></div><img id="lbi" alt=""></dialog>
 
-<script>setTimeout(function(){document.documentElement.classList.remove('ld')},6000)</script>
 <script type="module">
-import { initHero, initDespiece } from './rym3d.min.js';
+import { initViewer, initDespiece } from './rym3d.min.js';
+document.documentElement.classList.add('js');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = (v) => v.toFixed(1).replace('.', ',');
 
-/* ---------- cargador ---------- */
-let ldP = 0, heroReady = false; const t0 = performance.now();
-const ldn = $('#ldn'), ldb = $('#ldb'), ldt = $('#ldt');
-(function ld(t) {
-  const el = t - t0, goal = heroReady ? 100 : Math.min(88, el / 22);
-  ldP += (goal - ldP) * 0.12;
-  ldn.textContent = String(Math.round(ldP)).padStart(3, '0'); ldb.style.setProperty('--p', ldP / 100);
-  if (ldP > 40) ldt.textContent = 'Calibrando';
-  if ((heroReady && ldP > 99.2) || el > 5000) { document.documentElement.classList.remove('ld'); return; }
-  requestAnimationFrame(ld);
-})(t0);
+/* visor de la portada */
+try { initViewer($('#viewer'), 'img/r/despiece.glb', { only: 'pieza' }); } catch (e) { $('#viewer').classList.add('error'); }
 
-/* ---------- portada 3D ---------- */
-const hPct = $('#hPct'), hMm = $('#hMm'), hSt = $('#hSt'), hBar = $('#hBar'), pin = $('#heroPin');
-let lastSt = '';
-let hero = { setScroll() {} };
-try { hero = initHero($('#h3d'), 'img/r/despiece.glb', {
-  only: 'pieza',
-  onReady() { heroReady = true; },
-  update(p, mm) {
-    const pc = Math.round(Math.min(1, Math.max(0, p)) * 100);
-    hPct.textContent = pc; hMm.textContent = fmt(mm); hBar.style.setProperty('--p', p);
-    const st = pc < 6 ? 'Plano CAD' : pc < 98 ? 'Colando…' : 'Pieza lista';
-    if (st !== lastSt) { lastSt = st; hSt.textContent = st; hSt.classList.toggle('hot', pc >= 6); pin.classList.toggle('done', pc >= 98); }
-  }
-}); } catch (err) { heroReady = true; $('#h3d').classList.add('error'); }
-setTimeout(() => { heroReady = true; }, 4500);
-const heroSec = $('#inicio');
-
-/* luz del plano siguiendo el mouse */
-const bp = $('#bp');
-addEventListener('pointermove', (e) => { bp.style.setProperty('--mx', e.clientX + 'px'); bp.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
-
-/* ---------- desplazamiento ---------- */
-const prog = $('.prog'), nav = $('#nav'), skew = $('#skew');
-const track = $('#track'), proc = $('#proceso'), rail = $('#rail'), steps = $$('.step'), pnum = $('#pnum');
-const say = $('#say');
-// partir la frase en palabras
-(function () {
-  const out = [];
-  say.childNodes.forEach((n) => {
-    const k = n.nodeType === 1; const txt = n.textContent;
-    txt.split(/(\s+)/).forEach((w) => { if (!w.trim()) out.push(w); else out.push(`<span${k ? ' class="k"' : ''}>${w}</span>`); });
-  });
-  say.innerHTML = out.join('');
-})();
-const sayW = $$('#say span');
-let lastY = scrollY, vy = 0, sk = 0;
-const wide = () => innerWidth > 760;
-function sizeProc() {
-  if (!wide()) { proc.style.height = ''; return; }
-  const extra = track.scrollWidth - innerWidth;
-  proc.style.height = (innerHeight + Math.max(0, extra)) + 'px';
-}
-addEventListener('resize', sizeProc); addEventListener('load', sizeProc); sizeProc();
-function onScroll() {
-  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
-  prog.style.transform = `scaleX(${H > 0 ? y / H : 0})`;
-  nav.classList.toggle('hide', y > lastY && y > 300 && !document.body.classList.contains('menu-open'));
-  vy = y - lastY; lastY = y;
-  // portada
-  const hr = heroSec.getBoundingClientRect();
-  hero.setScroll(-hr.top / (hr.height - innerHeight));
-  // frase
-  const sr = say.getBoundingClientRect();
-  const sp = Math.min(1, Math.max(0, (innerHeight * 0.85 - sr.top) / (sr.height + innerHeight * 0.35)));
-  const nOn = Math.round(sp * sayW.length);
-  sayW.forEach((w, i) => w.classList.toggle('on', i < nOn));
-  // proceso horizontal
-  const pr = proc.getBoundingClientRect();
-  if (wide()) {
-    const dist = proc.offsetHeight - innerHeight, pp = Math.min(1, Math.max(0, -pr.top / dist));
-    const max = track.scrollWidth - innerWidth;
-    track.style.transform = `translate3d(${-pp * max}px,0,0)`;
-    rail.style.setProperty('--p', pp);
-    let act = 0; steps.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.left < innerWidth * 0.55) act = i; });
-    steps.forEach((s, i) => s.classList.toggle('act', i === act)); pnum.textContent = String(act + 1).padStart(2, '0');
-  }
-}
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-// inclinación de las cintas según la velocidad
-(function tick() { sk += (Math.max(-12, Math.min(12, vy * 0.35)) - sk) * 0.1; vy *= 0.85; if (!RM) skew.style.transform = `skewX(${-sk}deg)`; requestAnimationFrame(tick); })();
-// paso activo en celular (deslizar)
-track.addEventListener('scroll', () => { if (wide()) return; let act = 0; steps.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.left < innerWidth * 0.5) act = i; }); steps.forEach((s, i) => s.classList.toggle('act', i === act)); pnum.textContent = String(act + 1).padStart(2, '0'); }, { passive: true });
-
-/* ---------- apariciones ---------- */
-$$('[data-split]').forEach((h) => {
-  const walk = (node) => [...node.childNodes].forEach((n) => {
-    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (!w.trim()) { f.append(w); return; } const s = document.createElement('span'); s.className = 'w'; const i = document.createElement('i'); i.textContent = w; s.append(i); f.append(s); }); n.replaceWith(f); }
-    else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
-  });
-  walk(h); $$('.w>i', h).forEach((i, k) => { i.style.transitionDelay = k * 0.06 + 's'; });
-});
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-$$('[data-r],[data-split],#fwm').forEach((el) => io.observe(el));
-/* el nombre del pie ocupa justo el ancho */
-const fwm = $('#fwm'); function fitW() { const cs = getComputedStyle(fwm.parentNode), W = fwm.parentNode.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); fwm.style.fontSize = '100px'; fwm.style.fontSize = Math.floor(100 * W / fwm.scrollWidth) - 1 + 'px'; }
-addEventListener('resize', fitW); document.fonts && document.fonts.ready.then(fitW); fitW();
-$$('.bento [data-r]').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; });
-$$('#gallery [data-r]').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.07 + 's'; });
-
-/* contadores */
-const cio = new IntersectionObserver((es) => es.forEach((e) => {
-  if (!e.isIntersecting) return; cio.unobserve(e.target);
-  const b = e.target, n = +b.dataset.count, sup = b.querySelector('sup'), s0 = performance.now();
-  (function f(t) { const k = Math.min(1, (t - s0) / 1600), v = Math.round(n * (1 - Math.pow(1 - k, 4))); b.firstChild.textContent = v; if (k < 1) requestAnimationFrame(f); })(s0);
-}), { threshold: 0.6 });
-$$('[data-count]').forEach((b) => cio.observe(b));
-
-/* ---------- despiece (se carga al acercarse) ---------- */
+/* despiece: se carga al acercarse */
 const dp = $('#despiece-app');
-const dio = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; dio.disconnect(); try { initDespiece(dp, 'img/r/despiece.glb'); } catch (err) { dp.classList.add('error'); } }, { rootMargin: '600px' });
+const dio = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; dio.disconnect(); try { initDespiece(dp, 'img/r/despiece.glb'); } catch (err) { dp.classList.add('error'); } }, { rootMargin: '500px' });
 dio.observe(dp);
 
-/* ---------- tarjetas: luz que sigue el mouse ---------- */
-$$('.card').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
-
-/* ---------- cursor y botones magnéticos (solo con mouse) ---------- */
-if (matchMedia('(pointer:fine)').matches && !RM) {
-  const d = $('.cur'), r = $('.cur-r'); let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-  document.body.classList.add('has-cur');
-  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; d.style.transform = `translate(${x}px,${y}px)`; }, { passive: true });
-  (function f() { rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; r.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(f); })();
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target;
-    document.body.classList.toggle('c-drag', !!t.closest('canvas'));
-    document.body.classList.toggle('c-link', !t.closest('canvas') && !!t.closest('a,button,.drop,.ab'));
-  });
-  $$('.mag').forEach((b) => {
-    b.addEventListener('pointermove', (e) => { const q = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - q.left - q.width / 2) * 0.25}px,${(e.clientY - q.top - q.height / 2) * 0.35}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-}
-
-/* ---------- textos que se "decodifican" al pasar ---------- */
-const CH = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789#/';
-$$('[data-scr]').forEach((a) => {
-  const orig = a.textContent; let raf;
-  a.addEventListener('pointerenter', () => { let f = 0; cancelAnimationFrame(raf); (function s() { a.textContent = [...orig].map((c, i) => i < f / 2 ? orig[i] : CH[(Math.random() * CH.length) | 0]).join(''); if (f++ < orig.length * 2) raf = requestAnimationFrame(s); else a.textContent = orig; })(); });
-});
-
-/* ---------- menú celular ---------- */
-const burger = $('#burger');
+/* encabezado y menú */
+const hdr = $('#hdr'), burger = $('#burger');
+addEventListener('scroll', () => hdr.classList.toggle('sc', scrollY > 8), { passive: true });
 burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); });
 $$('#mmenu a').forEach((a) => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); }));
 
-/* ---------- antes y después ---------- */
+/* aparición suave */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach((el) => io.observe(el));
+$$('.extra .rv, #gallery .rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.06 + 's'; });
+
+/* antes y después */
 const ab = $('#ab'), abi = ab.querySelector('input');
 const abSet = (v) => ab.style.setProperty('--x', v + '%');
 abi.addEventListener('input', () => abSet(abi.value));
-if (!RM) { const ao = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; ao.disconnect(); setTimeout(() => { const s0 = performance.now(); (function st(t) { const k = Math.min(1, (t - s0) / 1800), v = 50 - 30 * Math.sin(k * Math.PI * 2) * (1 - k * .3); abSet(v); abi.value = v; if (k < 1) requestAnimationFrame(st); else { abSet(50); abi.value = 50; } })(s0); }, 500); }, { threshold: 0.6 }); ao.observe(ab); }
+if (!RM) { const ao = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; ao.disconnect(); setTimeout(() => { const s0 = performance.now(); (function st(t) { const k = Math.min(1, (t - s0) / 1600), v = 50 - 26 * Math.sin(k * Math.PI); abSet(v); abi.value = v; if (k < 1) requestAnimationFrame(st); })(s0); }, 600); }, { threshold: 0.6 }); ao.observe(ab); }
 
-/* ---------- galería ---------- */
+/* trabajos: filtro y foto grande */
+const fb = $$('.filt button');
+fb.forEach((b) => b.addEventListener('click', () => { fb.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $$('#gallery .work').forEach((w) => { w.hidden = !(b.dataset.f === 'all' || w.dataset.k === b.dataset.f); }); }));
 const lb = $('#lb'), lbi = $('#lbi'), lbt = $('#lbt');
-$$('#gallery .work').forEach((b) => b.addEventListener('click', () => {
-  lbi.src = b.dataset.full; lbi.alt = b.querySelector('img').alt; lbt.textContent = b.querySelector('.wc b').textContent + ' · ' + b.querySelector('.wc span').textContent;
-  if (lb.showModal) lb.showModal(); else window.open(b.dataset.full);
-}));
+function openLb(src, cap) { lbi.src = src; lbi.alt = cap; lbt.textContent = cap; if (lb.showModal) lb.showModal(); else window.open(src); }
+$$('#gallery .work').forEach((b) => b.addEventListener('click', () => openLb(b.dataset.full, b.querySelector('.wc b').textContent + ' · ' + b.querySelector('.wc span').textContent)));
+$$('.real [data-full]').forEach((b) => b.addEventListener('click', () => openLb(b.dataset.full, b.dataset.cap)));
 $('#lbx').addEventListener('click', () => lb.close());
 lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
 
-/* ---------- adjunto: tipos permitidos, hasta 10 MB, arrastrar y soltar ---------- */
+/* adjunto: tipos permitidos, hasta 10 MB, arrastrar y soltar */
 const adj = $('#adj'), adjn = $('#adjn'), adjDef = adjn.textContent, drop = $('#drop');
 const OK = /\.(pdf|docx?|jpe?g|png|step|stp|stl|dwg|dxf)$/i;
 function check() {
