@@ -46,8 +46,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(34px,3.6vw,52px);line-height:1.06}
-h2{font-size:clamp(28px,2.6vw,38px);line-height:1.12}
+h1{font-size:clamp(32px,3.2vw,46px);line-height:1.08}
+h2{font-size:clamp(25px,2.2vw,32px);line-height:1.15}
 h3{font-size:18px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 p{margin:0}
 .lbl{font:500 12px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
@@ -76,12 +76,12 @@ p{margin:0}
 .burger{display:none}
 
 /* portada */
-.hero{padding:clamp(28px,4vw,56px) 0 0}
+.hero{padding:clamp(20px,3vw,40px) 0 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"t v" "m v";gap:20px clamp(28px,4vw,56px);align-items:center}
 .htxt{grid-area:t;align-self:end}
 .hmk{grid-area:m;align-self:start}
 #viewer{grid-area:v}
-.htxt{display:grid;gap:22px;align-content:center}
+.htxt{display:grid;gap:18px;align-content:center}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .makes{display:flex;flex-wrap:wrap;gap:6px 6px;margin-top:8px}
 .makes span{font-size:13px;color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
@@ -123,56 +123,56 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .tbtn[aria-pressed="true"]{color:var(--fg);border-color:rgba(255,255,255,.3)}
 
 /* datos rápidos */
-.facts{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts{margin-top:clamp(28px,3.5vw,44px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div.f{padding:22px 20px 22px 0;display:grid;gap:4px;border-right:1px solid var(--line);padding-left:20px}
+.facts div.f{padding:16px 20px 16px 0;display:grid;gap:4px;border-right:1px solid var(--line);padding-left:20px}
 .facts div.f:first-child{padding-left:0}
 .facts div.f:last-child{border-right:0}
 .facts b{font-weight:500;font-size:17px;letter-spacing:-.01em}
 .facts span{font-size:13.5px;color:var(--mute)}
 
 /* secciones */
-.sec{padding:clamp(64px,8vw,112px) 0}
+.sec{padding:clamp(48px,5.5vw,80px) 0}
 .sec.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
-.shead>div{display:grid;gap:14px}
-.shead p.lead{justify-self:end;font-size:16px;color:var(--mute);max-width:30em}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:22px}
+.shead>div{display:grid;gap:10px;max-width:640px}
+.shead p.lead{font-size:15.5px;color:var(--mute);max-width:40em}
 
 /* materiales */
-.mat{border-top:1px solid var(--line2)}
-.mrow{display:grid;grid-template-columns:84px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);transition:background .2s}
-.mrow:hover{background:rgba(255,255,255,.02)}
-.mrow.hd{padding:10px 0;font:500 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.mrow.hd:hover{background:none}
-.thumb{width:84px;height:64px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.thumb img{max-width:78%;max-height:78%;width:auto;height:auto;object-fit:contain}
-.thumb.t{font:500 13px var(--m);color:var(--mute)}
-.mrow h3{font-size:17px}
-.mrow .use{color:var(--fg2);font-size:15px}
-.mrow .det{color:var(--mute);font-size:14.5px}
-.extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:20px;display:grid;gap:10px;align-content:start;transition:border-color .25s}
-.card:hover{border-color:var(--line2)}
-.card .n{font:500 11.5px/1 var(--m);color:var(--dim);letter-spacing:.06em}
-.card p{color:var(--mute);font-size:14.5px}
+.mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mc{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:0 0 14px;display:grid;gap:2px;align-content:start;overflow:hidden;transition:border-color .25s}
+.mc:hover{border-color:var(--line2)}
+.mi{position:relative;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 40%,#22262b 0%,#16181b 75%);border-bottom:1px solid var(--line);margin-bottom:10px}
+.mi img{position:absolute;left:14%;top:12%;width:72%;height:76%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mc:hover .mi img{transform:scale(1.05)}
+.mc h3,.mc p{padding:0 14px}
+.mc h3{font-size:16px}
+.mc .use{color:var(--acc2);font-size:13px;font-weight:500}
+.mc .det{color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:4px}
+.extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.card{padding:16px 16px 18px;display:grid;gap:6px;align-content:start;border-right:1px solid var(--line)}
+.card:last-child{border-right:0}
+.card .n{font:500 11px/1 var(--m);color:var(--acc);letter-spacing:.06em}
+.card h3{font-size:15.5px}
+.card p{color:var(--mute);font-size:13.5px;line-height:1.45}
 
 /* proceso */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;counter-reset:s}
-.steps li{padding:18px 16px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;background:var(--panel);position:relative}
+.steps li{padding:14px 14px 16px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;background:var(--panel);position:relative}
 .steps li:last-child{border-right:0}
-.steps .im{height:110px;display:grid;place-items:center;border-bottom:1px dashed var(--line);margin:-2px -2px 6px;padding-bottom:12px}
-.steps .im img{max-height:96px;max-width:88%;width:auto;height:auto;object-fit:contain}
+.steps .im{height:96px;display:grid;place-items:center;border-bottom:1px dashed var(--line);margin:-2px -2px 6px;padding-bottom:12px}
+.steps .im img{max-height:84px;max-width:88%;width:auto;height:auto;object-fit:contain}
 .steps .im.paper img{border-radius:3px;max-height:84px}
 .steps .n{font:500 11.5px/1 var(--m);color:var(--acc);letter-spacing:.06em}
 .steps h3{font-size:16px}
 .steps p{color:var(--mute);font-size:14px;line-height:1.5}
-.real{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--panel)}
+.real{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--panel)}
 .real p{color:var(--fg2);font-size:14.5px}
 .real button{white-space:nowrap}
 
 /* despiece */
 .lab{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) 320px}
-.dp-view{position:relative;min-height:440px;height:min(62vh,560px);background:radial-gradient(ellipse at 50% 45%,#1c2025 0%,#121417 70%);cursor:grab}
+.dp-view{position:relative;min-height:400px;height:min(56vh,500px);background:radial-gradient(ellipse at 50% 45%,#1c2025 0%,#121417 70%);cursor:grab}
 .dp-view:active{cursor:grabbing}
 .dp-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dp-view::after{content:"Cargando modelo…";position:absolute;inset:0;display:grid;place-items:center;font:500 12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);pointer-events:none}
@@ -205,8 +205,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .ab input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ab .tg{position:absolute;bottom:12px;font:500 11px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;border-radius:4px;background:rgba(12,13,14,.82);color:var(--fg2);pointer-events:none}
 .ab .tg.a{left:12px}.ab .tg.b{right:12px}
-.check{list-style:none;margin:20px 0 0;padding:0;display:grid;border-top:1px solid var(--line)}
-.check li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg2)}
+.check{list-style:none;margin:16px 0 0;padding:0;display:grid;border-top:1px solid var(--line)}
+.check li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg2)}
 .check li b{font:500 12px/22px var(--m);color:var(--acc)}
 .check li span{color:var(--mute)}
 .fmts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
@@ -217,13 +217,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .filt button{border:0;background:transparent;padding:8px 14px;cursor:pointer;font:500 13.5px/1 var(--f);color:var(--mute);border-right:1px solid var(--line)}
 .filt button:last-child{border-right:0}
 .filt button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--fg)}
-.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .work{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);cursor:pointer;padding:0;text-align:left;display:grid;grid-template-rows:auto auto;transition:border-color .25s}
 .work:hover{border-color:var(--line2)}
 .work .wi{display:block;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 40%,#22262b 0%,#16181b 75%);position:relative}
 .work .wi img{position:absolute;left:12%;top:10%;width:76%;height:80%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .work:hover .wi img{transform:scale(1.05)}
-.work .wc{display:grid;padding:12px 14px 14px;gap:2px;border-top:1px solid var(--line)}
+.work .wc{display:grid;padding:10px 14px 12px;gap:2px;border-top:1px solid var(--line)}
 .work .wc b{font-weight:500;font-size:15px}
 .work .wc span{color:var(--mute);font-size:13.5px}
 .work .tg{position:absolute;top:10px;left:10px;font:500 10.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;background:rgba(12,13,14,.8);color:var(--mute)}
@@ -233,8 +233,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 /* contacto */
 .ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
-.direct{display:grid;margin-top:26px;border-top:1px solid var(--line)}
-.direct a,.direct div{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.direct{display:grid;margin-top:20px;border-top:1px solid var(--line)}
+.direct a,.direct div{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .direct a:hover b{color:var(--acc)}
 .direct .k{font:500 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .direct b{font-weight:500;overflow-wrap:anywhere;transition:color .2s}
@@ -258,7 +258,7 @@ form .ft p{color:var(--dim);font-size:13px}
 .thanks.show{display:block}
 
 /* pie */
-footer{border-top:1px solid var(--line);padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
 footer img{height:28px;width:auto;margin-bottom:12px}
 footer h4{margin:0 0 10px;font:500 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
@@ -286,7 +286,10 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12p
 @media (max-width:1060px){
   .hdr nav{display:none}
   .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "v" "m";gap:24px}
+  .mats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card:nth-child(2){border-right:0}
+  .card:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
   .steps li:nth-child(3){border-right:0}
   .steps li:nth-child(-n+3){border-bottom:1px solid var(--line)}
@@ -318,12 +321,13 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12p
   .facts div.f:nth-child(even){padding-left:14px}
   .facts div.f:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .shead{grid-template-columns:minmax(0,1fr)}
-  .shead p.lead{justify-self:start}
-  .mrow{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start}
-  .mrow.hd{display:none}
-  .mrow .thumb{width:64px;height:56px;grid-row:span 3}
-  .mrow .use,.mrow .det{font-size:14px}
+  .mats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mats .mc:last-child{grid-column:span 2}
+  .mats .mc:last-child .mi{aspect-ratio:8/3}
+  .mc .det{font-size:13px}
   .extra{grid-template-columns:minmax(0,1fr)}
+  .card{border-right:0;border-bottom:1px solid var(--line)}
+  .card:last-child{border-bottom:0}
   .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:0;gap:10px;border-radius:0;scrollbar-width:none;margin-right:calc(-1 * max(18px,env(safe-area-inset-right,0px)))}
   .steps::-webkit-scrollbar{display:none}
   .steps li{flex:0 0 72%;scroll-snap-align:start;border:1px solid var(--line)!important;border-radius:var(--r)}
@@ -424,22 +428,20 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12p
 <section class="sec" id="servicios">
   <div class="wrap">
     <div class="shead rv">
-      <div><p class="lbl"><i></i>Servicios</p><h2>El material según la cantidad y el uso.</h2></div>
-      <p class="lead">Si no sabe cuál conviene, lo definimos juntos con la pieza y la cantidad a producir.</p>
+      <div><p class="lbl"><i></i>Servicios</p><h2>El material según la cantidad y el uso.</h2><p class="lead">Si no sabe cuál conviene, lo definimos juntos con la pieza y la cantidad a producir.</p></div>
     </div>
-    <div class="mat rv">
-      <div class="mrow hd"><span></span><span>Material</span><span>Conviene para</span><span>Características</span></div>
-      <div class="mrow"><div class="thumb"><img src="img/x/b_madera.webp" alt="" loading="lazy" width="620" height="572"></div><h3>Madera</h3><p class="use">Producción intermedia</p><p class="det">Madera de calidad, laqueada, portadas en negro.</p></div>
-      <div class="mrow"><div class="thumb"><img src="img/x/modelo-aluminio.webp" alt="" loading="lazy" width="611" height="596"></div><h3>Aluminio</h3><p class="use">Alta producción</p><p class="det">No se deforma y resiste el moldeo en serie.</p></div>
-      <div class="mrow"><div class="thumb t">EPX</div><h3>Resina epoxi</h3><p class="use">Modelos y placas</p><p class="det">Estable y resistente al desgaste del moldeo.</p></div>
-      <div class="mrow"><div class="thumb"><img src="img/x/impresos-3d.webp" alt="" loading="lazy" width="721" height="290"></div><h3>Impresión 3D</h3><p class="use">Desarrollos y reposiciones rápidas</p><p class="det">Modelos y placas impresas, masilladas y pintadas.</p></div>
-      <div class="mrow"><div class="thumb t">EPS</div><h3>Telgopor</h3><p class="use">Piezas grandes o unitarias</p><p class="det">Modelo de uso único.</p></div>
+    <div class="mats">
+      <article class="mc rv"><div class="mi"><img src="img/x/b_madera.webp" alt="Modelo en madera laqueada" loading="lazy" width="620" height="572"></div><h3>Madera</h3><p class="use">Producción intermedia</p><p class="det">Madera de calidad, laqueada, con portadas en negro.</p></article>
+      <article class="mc rv"><div class="mi"><img src="img/x/modelo-aluminio.webp" alt="Modelo en aluminio" loading="lazy" width="611" height="596"></div><h3>Aluminio</h3><p class="use">Alta producción</p><p class="det">No se deforma y resiste el moldeo en serie.</p></article>
+      <article class="mc rv"><div class="mi"><img src="img/x/epoxi.webp" alt="Modelo en resina epoxi con portadas" loading="lazy" width="454" height="402"></div><h3>Resina epoxi</h3><p class="use">Modelos y placas</p><p class="det">Estable y resistente al desgaste del moldeo.</p></article>
+      <article class="mc rv"><div class="mi"><img src="img/x/impresos-3d.webp" alt="Piezas impresas en 3D" loading="lazy" width="721" height="290"></div><h3>Impresión 3D</h3><p class="use">Desarrollos y reposiciones</p><p class="det">Modelos y placas impresas, masilladas y pintadas.</p></article>
+      <article class="mc rv"><div class="mi"><img src="img/x/telgopor.webp" alt="Modelo en telgopor" loading="lazy" width="547" height="428"></div><h3>Telgopor</h3><p class="use">Piezas grandes o unitarias</p><p class="det">Modelo liviano, de uso único.</p></article>
     </div>
-    <div class="extra">
-      <div class="card rv"><span class="n">CAJAS DE NOYO</span><h3>Para los huecos interiores</h3><p>En madera de calidad o fundición mecanizada. También para shell molding.</p></div>
-      <div class="card rv"><span class="n">PLACAS MODELO</span><h3>Varias figuras por placa</h3><p>En aluminio o impresas, para moldeo en serie.</p></div>
-      <div class="card rv"><span class="n">DISEÑO 3D</span><h3>Sin plano también</h3><p>Dibujamos la pieza desde un croquis, fotos o la muestra, aunque esté rota.</p></div>
-      <div class="card rv"><span class="n">FUNDICIÓN</span><h3>Coordinada</h3><p>Con fundiciones de la zona, o la que usted ya usa. Para mecanizar, le recomendamos talleres de confianza.</p></div>
+    <div class="extra rv">
+      <div class="card"><span class="n">CAJAS DE NOYO</span><h3>Para los huecos interiores</h3><p>En madera de calidad o fundición mecanizada. También para shell molding.</p></div>
+      <div class="card"><span class="n">PLACAS MODELO</span><h3>Varias figuras por placa</h3><p>En aluminio o impresas, para moldeo en serie.</p></div>
+      <div class="card"><span class="n">DISEÑO 3D</span><h3>Sin plano también</h3><p>Dibujamos la pieza desde un croquis, fotos o la muestra, aunque esté rota.</p></div>
+      <div class="card"><span class="n">FUNDICIÓN</span><h3>Coordinada</h3><p>Con fundiciones de la zona, o la que usted ya usa. Para mecanizar, le recomendamos talleres de confianza.</p></div>
     </div>
   </div>
 </section>
@@ -448,8 +450,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12p
 <section class="sec alt" id="proceso">
   <div class="wrap">
     <div class="shead rv">
-      <div><p class="lbl"><i></i>Proceso</p><h2>Del plano a la pieza, en seis pasos.</h2></div>
-      <p class="lead">Usted elige hasta dónde llegamos: el dibujo, el modelo listo para moldear o la pieza fundida.</p>
+      <div><p class="lbl"><i></i>Proceso</p><h2>Del plano a la pieza, en seis pasos.</h2><p class="lead">Usted elige hasta dónde llegamos: el dibujo, el modelo listo para moldear o la pieza fundida.</p></div>
     </div>
     <ol class="steps rv">
       <li><div class="im paper"><img src="img/plano.svg" alt="Plano de una brida" loading="lazy" width="400" height="300"></div><span class="n">01</span><h3>Nos trae la pieza</h3><p>Plano, croquis, fotos o la pieza original.</p></li>
@@ -470,8 +471,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12p
 <section class="sec" id="despiece">
   <div class="wrap">
     <div class="shead rv">
-      <div><p class="lbl"><i></i>Despiece 3D</p><h2>Qué lleva una pieza fundida.</h2></div>
-      <p class="lead">Modelo, caja de noyo, molde y pieza. Gire el modelo y use la barra para armarlo y desarmarlo.</p>
+      <div><p class="lbl"><i></i>Despiece 3D</p><h2>Qué lleva una pieza fundida.</h2><p class="lead">Modelo, caja de noyo, molde y pieza. Gire el modelo y use la barra para armarlo y desarmarlo.</p></div>
     </div>
     <div class="lab rv" id="despiece-app">
       <div class="dp-view"><div class="dp-labels"></div></div>
