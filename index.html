@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://benjapiumetti10-lang.github.io/RyM-Servicios/">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="rym3d.min.js?v=9">
-<link rel="preload" href="img/r/despiece.glb" as="fetch" crossorigin>
+<link rel="modulepreload" href="rym3d.min.js?v=10">
+<link rel="preload" href="img/r/pieza.glb" as="fetch" crossorigin>
 <style>
 @font-face{font-family:"Plex";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Plex";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -87,7 +87,7 @@ p{margin:0}
 .gl .tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .tag{position:absolute;left:0;top:0;margin:-12px 0 0 -6px;font:500 12.5px/1 var(--f);background:rgba(14,16,18,.88);color:var(--fg);border:1px solid var(--line2);border-radius:4px;padding:6px 9px 6px 19px;white-space:nowrap;opacity:0;transition:opacity .35s}
 .tag::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,106,43,.25)}
-.tag.r{margin-left:6px;padding:6px 19px 6px 9px}
+.tag.r{margin-left:-6px;padding:6px 19px 6px 9px}
 .tag.r::before{left:auto;right:7px}
 .gl .hint{position:absolute;right:6px;bottom:8px;color:var(--dim);z-index:2;pointer-events:none;transition:opacity .4s}
 .gl.error .hint{display:none}
@@ -95,7 +95,7 @@ p{margin:0}
 .gl.ready .msg{display:none}
 
 /* pasos */
-.stepper{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:stretch;border-top:1px solid var(--line);margin:0 calc(-1 * var(--gx));padding:0 var(--gx) env(safe-area-inset-bottom,0px)}
+.stepper{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:stretch;border-top:1px solid var(--line);margin:0 calc(-1 * var(--gx));padding:0 var(--gx) env(safe-area-inset-bottom,0px)}
 .st{position:relative;border:0;background:none;cursor:pointer;text-align:left;padding:18px 16px 18px 0;display:grid;gap:3px;color:var(--dim);transition:color .3s}
 .st::before{content:"";position:absolute;left:0;right:16px;top:-1px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--e)}
 .st b{font-weight:500;font-size:15px;color:var(--mute);transition:color .3s}
@@ -181,15 +181,15 @@ form .full{grid-column:1/-1}
   .hdr .in{padding:0 max(16px,env(safe-area-inset-left,0px))}
   .hdr .logo img{height:26px}
   .hdr .hide-s{display:none}
-  .stage{display:flex;flex-direction:column;height:100vh;height:100svh;min-height:580px;padding:60px 0 0}
-  .gl{flex:1;min-height:240px}
+  .stage{display:flex;flex-direction:column;height:auto;min-height:0;padding:60px 0 0}
+  .gl{flex:none;height:min(330px,46svh)}
   .copy{align-self:stretch;max-width:none;min-height:0;padding:8px max(18px,env(safe-area-inset-left,0px)) 4px;flex:none}
   .copy h1{font-size:30px}
   .copy h2{font-size:27px}
   .copy p.t{font-size:16px}
   .view{gap:14px;align-content:start}
   .view:not(.on){position:absolute;left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));top:8px}
-  .stepper{margin:0;background:rgba(12,13,14,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);grid-template-columns:repeat(4,minmax(0,1fr));padding:0 max(12px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px)}
+  .stepper{margin:0;background:rgba(12,13,14,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);grid-template-columns:repeat(5,minmax(0,1fr));padding:0 max(10px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px)}
   .st{padding:12px 6px 12px 0;text-align:center;justify-items:center}
   .st::before{right:6px}
   .st b{font-size:13px}
@@ -248,25 +248,31 @@ form .full{grid-column:1/-1}
       <a class="more mono" href="#nosotros">Más de 40 años en modelería industrial · Conózcanos ↓</a>
     </div>
     <div class="view" data-v="0">
-      <p class="mono num">01 / 04 · El plano</p>
+      <p class="mono num">01 / 05 · El plano</p>
       <h2>Usted nos trae la pieza.</h2>
-      <p class="t">Un plano, un croquis, fotos o la pieza original, aunque esté rota. La dibujamos en 3D y le pasamos presupuesto.</p>
+      <p class="t">Un plano, un croquis, fotos o la pieza original, aunque esté rota.</p>
       <div class="only-m"><button class="btn sm" type="button" data-go="1">Siguiente paso <span class="ar">→</span></button></div>
     </div>
     <div class="view" data-v="1">
-      <p class="mono num">02 / 04 · El modelo</p>
-      <h2>Hacemos el modelo.</h2>
-      <p class="t">Una copia exacta de la pieza, preparada para el molde. En madera, aluminio, resina, telgopor o impresión 3D, según cuántas piezas necesite.</p>
+      <p class="mono num">02 / 05 · Dibujo 3D</p>
+      <h2>La dibujamos en 3D.</h2>
+      <p class="t">En SolidWorks o Inventor. Usted la aprueba y le pasamos presupuesto y plazo.</p>
       <div class="only-m"><button class="btn sm" type="button" data-go="2">Siguiente paso <span class="ar">→</span></button></div>
     </div>
     <div class="view" data-v="2">
-      <p class="mono num">03 / 04 · El molde</p>
-      <h2>Con el modelo se arma el molde.</h2>
-      <p class="t">El modelo deja su forma en la arena. Coordinamos con fundiciones de la zona, o con la que usted ya trabaja.</p>
+      <p class="mono num">03 / 05 · El modelo</p>
+      <h2>Hacemos el modelo.</h2>
+      <p class="t">Una copia exacta de la pieza, preparada para el molde. En madera, aluminio, resina, telgopor o impresión 3D.</p>
       <div class="only-m"><button class="btn sm" type="button" data-go="3">Siguiente paso <span class="ar">→</span></button></div>
     </div>
     <div class="view" data-v="3">
-      <p class="mono num">04 / 04 · La pieza</p>
+      <p class="mono num">04 / 05 · El molde</p>
+      <h2>Con el modelo se arma el molde.</h2>
+      <p class="t">El modelo deja su forma en la arena. Coordinamos con fundiciones de la zona o con la que usted ya trabaja.</p>
+      <div class="only-m"><button class="btn sm" type="button" data-go="4">Siguiente paso <span class="ar">→</span></button></div>
+    </div>
+    <div class="view" data-v="4">
+      <p class="mono num">05 / 05 · La pieza</p>
       <h2>Y sale su pieza de metal.</h2>
       <p class="t">En hierro, acero o aluminio. Con el mismo modelo se pueden hacer muchas piezas iguales.</p>
       <div class="ctas">
@@ -276,7 +282,7 @@ form .full{grid-column:1/-1}
     </div>
   </section>
 
-  <div class="gl" id="gl" role="img" aria-label="Pieza en 3D: plano, modelo, molde y pieza fundida">
+  <div class="gl" id="gl" role="img" aria-label="Pieza en 3D: plano, dibujo 3D, modelo, molde y pieza fundida">
     <div class="tags"></div>
     <span class="msg mono">Cargando…</span>
     <span class="hint mono">Arrastre para girar</span>
@@ -284,9 +290,10 @@ form .full{grid-column:1/-1}
 
   <nav class="stepper" aria-label="Pasos">
     <button class="st" type="button" data-go="0"><span class="mono">01</span><b>Plano</b></button>
-    <button class="st" type="button" data-go="1"><span class="mono">02</span><b>Modelo</b></button>
-    <button class="st" type="button" data-go="2"><span class="mono">03</span><b>Molde</b></button>
-    <button class="st" type="button" data-go="3"><span class="mono">04</span><b>Pieza</b></button>
+    <button class="st" type="button" data-go="1"><span class="mono">02</span><b>Dibujo 3D</b></button>
+    <button class="st" type="button" data-go="2"><span class="mono">03</span><b>Modelo</b></button>
+    <button class="st" type="button" data-go="3"><span class="mono">04</span><b>Molde</b></button>
+    <button class="st" type="button" data-go="4"><span class="mono">05</span><b>Pieza</b></button>
     <div class="nav2"><button class="btn sm" type="button" id="prev" aria-label="Paso anterior">←</button><button class="btn sm" type="button" id="next">Siguiente <span class="ar">→</span></button></div>
   </nav>
 </div>
@@ -412,12 +419,12 @@ form .full{grid-column:1/-1}
 
 
 <script type="module">
-import { initStory } from './rym3d.min.js?v=9';
+import { initStory } from './rym3d.min.js?v=10';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* 3D */
 let story = { go() {} };
-try { story = initStory($('#gl'), 'img/r/despiece.glb', 'img/r/antes.jpg'); } catch (e) { $('#gl').classList.add('error'); }
+try { story = initStory($('#gl'), 'img/r/pieza.glb', 'img/r/plano-pieza.jpg', 1680 / 1045); } catch (e) { $('#gl').classList.add('error'); }
 
 /* pasos */
 let cur = -1;
@@ -426,17 +433,17 @@ function show(i) {
   cur = i;
   views.forEach((v) => v.classList.toggle('on', v.dataset.v === (i < 0 ? 'intro' : String(i))));
   steps.forEach((s, k) => { s.toggleAttribute('aria-current', false); if (k === i) s.setAttribute('aria-current', 'step'); s.classList.toggle('done', k < i); });
-  $('#next').innerHTML = i >= 3 ? 'Cotizar <span class="ar">→</span>' : 'Siguiente <span class="ar">→</span>';
+  $('#next').innerHTML = i >= 4 ? 'Cotizar <span class="ar">→</span>' : 'Siguiente <span class="ar">→</span>';
   $('#prev').disabled = i < 0;
   story.go(Math.max(0, i));
 }
 $$('[data-go]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.go)));
-$('#next').addEventListener('click', () => { if (cur >= 3) $('#contacto').scrollIntoView({ behavior: 'smooth' }); else show(cur + 1); });
+$('#next').addEventListener('click', () => { if (cur >= 4) $('#contacto').scrollIntoView({ behavior: 'smooth' }); else show(cur + 1); });
 $('#prev').addEventListener('click', () => show(cur - 1));
 $$('[data-home]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); show(-1); }));
 addEventListener('keydown', (e) => {
   if (scrollY > innerHeight * 0.5 || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if (e.key === 'ArrowRight' && cur < 3) show(cur + 1);
+  if (e.key === 'ArrowRight' && cur < 4) show(cur + 1);
   if (e.key === 'ArrowLeft' && cur > -1) show(cur - 1);
 });
 show(-1);
