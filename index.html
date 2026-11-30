@@ -34,10 +34,10 @@
   --f:"Plex",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --m:"PlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --e:cubic-bezier(.2,.8,.2,1);
+  --gx:max(28px,calc((100vw - 1180px) / 2 + 28px));
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -62,13 +62,13 @@ p{margin:0}
 
 /* encabezado */
 .hdr{position:fixed;inset:0 0 auto;z-index:30;height:64px;padding-top:env(safe-area-inset-top,0px)}
-.hdr .in{height:64px;display:flex;align-items:center;gap:8px;padding:0 max(28px,env(safe-area-inset-left,0px)) 0 max(28px,env(safe-area-inset-left,0px))}
+.hdr .in{height:64px;display:flex;align-items:center;gap:8px;padding:0 var(--gx)}
 .hdr .logo{margin-right:auto;display:flex;align-items:center}
 .hdr .logo img{height:30px;width:auto}
 .hdr .ico{width:38px;padding:0}
 
 /* escenario */
-.stage{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr) auto;padding:64px max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px))}
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr) auto;padding:64px var(--gx) 0}
 .copy{position:relative;align-self:center;max-width:480px;min-height:330px;display:grid}
 .copy>*{grid-area:1/1}
 .view{opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .45s var(--e),transform .55s var(--e);display:grid;gap:18px;align-content:center}
@@ -90,7 +90,7 @@ p{margin:0}
 .gl.ready .msg{display:none}
 
 /* pasos */
-.stepper{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:stretch;border-top:1px solid var(--line);margin:0 calc(-1 * max(28px,env(safe-area-inset-left,0px)));padding:0 max(28px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(28px,env(safe-area-inset-left,0px))}
+.stepper{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:stretch;border-top:1px solid var(--line);margin:0 calc(-1 * var(--gx));padding:0 var(--gx) env(safe-area-inset-bottom,0px)}
 .st{position:relative;border:0;background:none;cursor:pointer;text-align:left;padding:18px 16px 18px 0;display:grid;gap:3px;color:var(--dim);transition:color .3s}
 .st::before{content:"";position:absolute;left:0;right:16px;top:-1px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--e)}
 .st b{font-weight:500;font-size:15px;color:var(--mute);transition:color .3s}
@@ -104,34 +104,44 @@ p{margin:0}
 .only-m{display:none}
 .meta{position:absolute;left:max(28px,env(safe-area-inset-left,0px));bottom:76px;color:var(--dim);display:none}
 
-/* paneles */
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(4,5,6,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
-.panel{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);border-left:1px solid var(--line2);transform:translateX(100%);transition:transform .5s var(--e);display:flex;flex-direction:column;visibility:hidden}
-.open .scrim{opacity:1;pointer-events:auto}
-.panel.on{transform:none;visibility:visible}
-.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 24px 16px;border-bottom:1px solid var(--line)}
-.ph .mono{color:var(--mute)}
-.pb{overflow-y:auto;padding:26px 24px calc(32px + env(safe-area-inset-bottom,0px));display:grid;gap:22px;align-content:start;-webkit-overflow-scrolling:touch}
-.pb h2{font-size:28px;line-height:1.15}
-.pb .t{color:var(--fg2);font-size:15.5px}
+/* secciones */
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+.hdr{transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.sc{background:rgba(12,13,14,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.more{color:var(--dim);margin-top:6px;transition:color .2s}
+.more:hover{color:var(--fg2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-left,0px))}
+.sec{padding:clamp(64px,8vw,104px) 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(28px,2.6vw,38px);line-height:1.12;margin-top:12px;max-width:20em}
+.sec .t{color:var(--fg2);font-size:16.5px;line-height:1.65;max-width:34em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.txt{display:grid;gap:14px;align-content:start}
+.ph1{margin:0;display:grid;gap:8px}
+.ph1 img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto}
+.ph1 figcaption,.note{font-size:13px;color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.facts div{display:grid;gap:3px;padding:18px 18px 0 0}
+.facts b{font-weight:500;font-size:17px}
+.facts span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.sub{color:var(--mute);margin-bottom:10px}
 .list{border-top:1px solid var(--line)}
-.list div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .list b{font-weight:500}
 .list span{color:var(--mute)}
-.sub{color:var(--mute);margin-bottom:-12px}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pics figure{margin:0;display:grid;gap:6px}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.pics figure{margin:0;display:grid;gap:8px}
 .pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#e8e8e6}
-.pics figcaption{font-size:13.5px;color:var(--mute)}
-.pics .w{grid-column:1/-1}
-.pics .w img{aspect-ratio:auto}
-.note{font-size:13px;color:var(--dim)}
-.direct{border-top:1px solid var(--line)}
-.direct a,.direct div{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pics figcaption{font-size:14px;color:var(--fg2)}
+.note{margin-top:14px}
+.direct{border-top:1px solid var(--line);margin-top:8px}
+.direct a,.direct div{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .direct a:hover b{color:var(--acc)}
 .direct .mono{color:var(--dim);font-size:11px}
 .direct b{font-weight:500;overflow-wrap:anywhere;transition:color .2s}
 .direct i{font-style:normal;color:var(--dim)}
+#contacto .two{align-items:start}
+.fbox{border:1px solid var(--line2);border-radius:10px;background:var(--panel);padding:clamp(18px,2.4vw,26px)}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form .full{grid-column:1/-1}
 .fld{display:grid;gap:6px;font-size:13px;color:var(--mute)}
@@ -147,6 +157,9 @@ form .full{grid-column:1/-1}
 .drop small.err{color:#ff7b6b}
 .thanks{display:none;color:var(--acc);font-weight:500}
 .thanks.show{display:block}
+.ft{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:13.5px}
+.ft .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.ft img{height:26px;width:auto}
 
 @media (max-width:900px){
   .hdr .in{padding:0 max(16px,env(safe-area-inset-left,0px))}
@@ -167,15 +180,19 @@ form .full{grid-column:1/-1}
   .nav2{display:none}
   .only-m{display:block}
   .gl .hint{display:none}
-  .pb{padding:20px 18px calc(28px + env(safe-area-inset-bottom,0px))}
   form{grid-template-columns:minmax(0,1fr)}
   .direct a,.direct div{grid-template-columns:minmax(0,1fr) auto}
   .direct .mono{grid-column:1/-1;margin-bottom:-6px}
-  .list div{grid-template-columns:minmax(0,1fr)}
-  .list div{gap:2px}
+  .list div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .wrap{padding:0 max(18px,env(safe-area-inset-left,0px))}
+  .two,.cols{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .sec .t{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .view,.panel,.scrim,.st::before{transition:none}
+  .view,.st::before{transition:none}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -184,14 +201,16 @@ form .full{grid-column:1/-1}
 <header class="hdr">
   <div class="in">
     <a class="logo" href="#" data-home aria-label="RyM Servicios, inicio"><img src="img/logo-blanco.svg" alt="RyM Servicios · Modelería industrial" width="134" height="30"></a>
-    <button class="lnk hide-s" type="button" data-open="servicios">Qué hacemos</button>
-    <button class="lnk hide-s" type="button" data-open="trabajos">Trabajos</button>
+    <a class="lnk hide-s" href="#nosotros">Nosotros</a>
+    <a class="lnk hide-s" href="#servicios">Qué hacemos</a>
+    <a class="lnk hide-s" href="#trabajos">Trabajos</a>
     <a class="btn sm ico" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
-    <button class="btn sm pri" type="button" data-open="contacto">Cotizar</button>
+    <a class="btn sm pri" href="#contacto">Cotizar</a>
   </div>
 </header>
 
-<main class="stage">
+<main>
+<div class="stage" id="inicio">
   <section class="copy" aria-live="polite">
     <div class="view on" data-v="intro">
       <p class="kick mono"><i></i>RyM Servicios · San Francisco, Córdoba</p>
@@ -199,9 +218,9 @@ form .full{grid-column:1/-1}
       <p class="t">Para fundir una pieza, la fundición necesita un modelo. Nosotros lo hacemos a partir de su plano, un croquis o la pieza original.</p>
       <div class="ctas">
         <button class="btn pri" type="button" data-go="0">Ver cómo funciona <span class="ar">→</span></button>
-        <button class="btn" type="button" data-open="contacto">Pedir cotización</button>
+        <a class="btn" href="#contacto">Pedir cotización</a>
       </div>
-      <p class="mono" style="color:var(--dim);margin-top:8px">Más de 40 años en modelería industrial</p>
+      <a class="more mono" href="#nosotros">Más de 40 años en modelería industrial · Conózcanos ↓</a>
     </div>
     <div class="view" data-v="0">
       <p class="mono num">01 / 04 · El plano</p>
@@ -226,8 +245,8 @@ form .full{grid-column:1/-1}
       <h2>Y sale su pieza de metal.</h2>
       <p class="t">En hierro, acero o aluminio. Con el mismo modelo se pueden hacer muchas piezas iguales.</p>
       <div class="ctas">
-        <button class="btn pri" type="button" data-open="contacto">Pedir cotización <span class="ar">→</span></button>
-        <button class="btn" type="button" data-open="trabajos">Ver trabajos</button>
+        <a class="btn pri" href="#contacto">Pedir cotización <span class="ar">→</span></a>
+        <a class="btn" href="#nosotros">Conocernos</a>
       </div>
     </div>
   </section>
@@ -244,40 +263,58 @@ form .full{grid-column:1/-1}
     <button class="st" type="button" data-go="3"><span class="mono">04</span><b>Pieza</b></button>
     <div class="nav2"><button class="btn sm" type="button" id="prev" aria-label="Paso anterior">←</button><button class="btn sm" type="button" id="next">Siguiente <span class="ar">→</span></button></div>
   </nav>
-</main>
+</div>
 
-<div class="scrim" id="scrim"></div>
-
-<aside class="panel" id="servicios" role="dialog" aria-modal="true" aria-labelledby="t-serv">
-  <div class="ph"><span class="mono">Qué hacemos</span><button class="btn sm" type="button" data-close>Cerrar</button></div>
-  <div class="pb">
-    <h2 id="t-serv">Modelos y cajas de noyo para fundición.</h2>
-    <p class="t">Desde una sola pieza hasta producción en serie. Elegimos el material del modelo según cuántas piezas necesite.</p>
-    <p class="mono sub">Materiales del modelo</p>
-    <div class="list">
-      <div><b>Madera</b><span>Producción media. Laqueada, con portadas.</span></div>
-      <div><b>Aluminio</b><span>Series largas. No se deforma.</span></div>
-      <div><b>Resina epoxi</b><span>Estable, resiste el desgaste.</span></div>
-      <div><b>Telgopor</b><span>Piezas grandes o unitarias.</span></div>
-      <div><b>Impresión 3D</b><span>Desarrollos y reposiciones rápidas.</span></div>
+<section class="sec" id="nosotros">
+  <div class="wrap two">
+    <div class="txt">
+      <p class="kick mono"><i></i>Nosotros</p>
+      <h2>Un taller de modelería con más de 40 años de oficio.</h2>
+      <p class="t">Somos RyM Servicios, de San Francisco, Córdoba. Hacemos modelos y cajas de noyo para fundiciones e industrias de la región, desde una pieza única hasta producción en serie.</p>
+      <p class="t">Sumamos el oficio del modelista al diseño 3D: dibujamos cada pieza en SolidWorks o Inventor antes de fabricarla, para que el modelo salga exacto la primera vez.</p>
     </div>
-    <p class="mono sub">También</p>
-    <div class="list">
-      <div><b>Cajas de noyo</b><span>Para los huecos interiores. También shell molding.</span></div>
-      <div><b>Placas modelo</b><span>Varias piezas por placa, para moldeo en serie.</span></div>
-      <div><b>Diseño 3D</b><span>En SolidWorks e Inventor, desde un croquis o la muestra.</span></div>
-    </div>
-    <p class="t">Hacemos modelos para válvulas, bombas, compresores, poleas, sinfines y piezas especiales.</p>
-    <div><button class="btn pri" type="button" data-open="contacto">Pedir cotización <span class="ar">→</span></button></div>
+    <figure class="ph1"><img src="img/real/proceso-completo.jpg" alt="Pieza de muestra hecha en el taller, del plano a la pieza en aluminio" loading="lazy" width="1600" height="1360"><figcaption>Una pieza de muestra hecha en el taller, del plano al aluminio.</figcaption></figure>
   </div>
-</aside>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>+40 años</b><span>en modelería industrial</span></div>
+      <div><b>Diseño 3D propio</b><span>SolidWorks e Inventor</span></div>
+      <div><b>Sin plano también</b><span>con un croquis, fotos o la pieza</span></div>
+      <div><b>San Francisco, Córdoba</b><span>visitamos su planta en la zona</span></div>
+    </div>
+  </div>
+</section>
 
-<aside class="panel" id="trabajos" role="dialog" aria-modal="true" aria-labelledby="t-trab">
-  <div class="ph"><span class="mono">Trabajos</span><button class="btn sm" type="button" data-close>Cerrar</button></div>
-  <div class="pb">
-    <h2 id="t-trab">Del taller.</h2>
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <p class="kick mono"><i></i>Qué hacemos</p>
+    <h2>El modelo justo para cada pieza.</h2>
+    <p class="t" style="margin-top:12px">Elegimos el material según cuántas piezas necesite. Hacemos modelos para válvulas, bombas, compresores, poleas, sinfines y piezas especiales.</p>
+    <div class="cols">
+      <div><p class="mono sub">Materiales del modelo</p>
+        <div class="list">
+          <div><b>Madera</b><span>Producción media. Laqueada, con portadas.</span></div>
+          <div><b>Aluminio</b><span>Series largas. No se deforma.</span></div>
+          <div><b>Resina epoxi</b><span>Estable, resiste el desgaste.</span></div>
+          <div><b>Telgopor</b><span>Piezas grandes o unitarias.</span></div>
+          <div><b>Impresión 3D</b><span>Desarrollos y reposiciones rápidas.</span></div>
+        </div></div>
+      <div><p class="mono sub">También</p>
+        <div class="list">
+          <div><b>Cajas de noyo</b><span>Para los huecos interiores. También shell molding.</span></div>
+          <div><b>Placas modelo</b><span>Varias piezas por placa, para moldeo en serie.</span></div>
+          <div><b>Diseño 3D</b><span>Desde un croquis, fotos o la muestra.</span></div>
+          <div><b>Fundición</b><span>Coordinada con fundiciones de la zona o la suya.</span></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trabajos">
+  <div class="wrap">
+    <p class="kick mono"><i></i>Trabajos</p>
+    <h2>Hecho en el taller.</h2>
     <div class="pics">
-      <figure class="w"><img src="img/real/proceso-completo.jpg" alt="Pieza de muestra en 6 pasos: plano, modelo 3D, impresión, terminación y pieza en aluminio" loading="lazy" width="1600" height="1360"><figcaption>Una pieza de muestra, del plano al aluminio.</figcaption></figure>
       <figure><img src="img/real/modelo-terminado.jpg" alt="Modelo terminado y pintado" loading="lazy" width="1200" height="900"><figcaption>Modelo terminado</figcaption></figure>
       <figure><img src="img/real/pieza-aluminio.jpg" alt="Pieza en aluminio fundida a partir del modelo" loading="lazy" width="1200" height="900"><figcaption>La pieza en aluminio</figcaption></figure>
       <figure><img src="img/real/modelo-caja-noyo.jpg" alt="Modelo y caja de noyo" loading="lazy" width="1200" height="900"><figcaption>Modelo y caja de noyo</figcaption></figure>
@@ -285,19 +322,22 @@ form .full{grid-column:1/-1}
     </div>
     <p class="note">Por confidencialidad no mostramos piezas ni planos de clientes.</p>
   </div>
-</aside>
+</section>
 
-<aside class="panel" id="contacto" role="dialog" aria-modal="true" aria-labelledby="t-cont">
-  <div class="ph"><span class="mono">Contacto</span><button class="btn sm" type="button" data-close>Cerrar</button></div>
-  <div class="pb">
-    <h2 id="t-cont">Pedir cotización.</h2>
-    <p class="t">Mándenos un plano, un croquis o fotos de la pieza. Lo llamamos.</p>
-    <div class="direct">
-      <a href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+54 9 3564 47-6372</b><i>↗</i></a>
-      <a href="mailto:rymservicios.sf@gmail.com"><span class="mono">Correo</span><b>rymservicios.sf@gmail.com</b><i>↗</i></a>
-      <div><span class="mono">Taller</span><b>Resistencia 234, San Francisco, Córdoba</b><i></i></div>
+<section class="sec" id="contacto">
+  <div class="wrap two">
+    <div class="txt">
+      <p class="kick mono"><i></i>Contacto</p>
+      <h2>Pedir cotización.</h2>
+      <p class="t">Mándenos un plano, un croquis o fotos de la pieza. Lo llamamos o coordinamos una videollamada; si está en la zona, lo visitamos.</p>
+      <div class="direct">
+        <a href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+54 9 3564 47-6372</b><i>↗</i></a>
+        <a href="mailto:rymservicios.sf@gmail.com"><span class="mono">Correo</span><b>rymservicios.sf@gmail.com</b><i>↗</i></a>
+        <div><span class="mono">Taller</span><b>Resistencia 234, San Francisco, Córdoba</b><i></i></div>
+      </div>
     </div>
-    <form id="form" action="https://formsubmit.co/rymservicios.sf@gmail.com" method="POST" enctype="multipart/form-data">
+    <div class="fbox">
+      <form id="form" action="https://formsubmit.co/rymservicios.sf@gmail.com" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="Nueva consulta desde la web de RyM Servicios">
       <input type="hidden" name="_cc" value="benjapiumetti10@gmail.com">
       <input type="hidden" name="_template" value="table">
@@ -316,8 +356,19 @@ form .full{grid-column:1/-1}
       <div class="full"><button class="btn pri" type="submit" style="width:100%">Enviar consulta <span class="ar">→</span></button></div>
       <p class="thanks full" id="gracias">Gracias. Recibimos su consulta y lo llamamos a la brevedad.</p>
     </form>
+    </div>
   </div>
-</aside>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <img src="img/logo-blanco.svg" alt="RyM Servicios" width="125" height="28">
+    <span>Modelería industrial · San Francisco, Córdoba</span>
+    <span>© 2026 RyM Servicios</span>
+  </div>
+</footer>
+
 
 <script type="module">
 import { initStory } from './rym3d.min.js?v=7';
@@ -339,35 +390,20 @@ function show(i) {
   story.go(Math.max(0, i));
 }
 $$('[data-go]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.go)));
-$('#next').addEventListener('click', () => { if (cur >= 3) openPanel('contacto'); else show(cur + 1); });
+$('#next').addEventListener('click', () => { if (cur >= 3) $('#contacto').scrollIntoView({ behavior: 'smooth' }); else show(cur + 1); });
 $('#prev').addEventListener('click', () => show(cur - 1));
-$$('[data-home]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); closePanel(); show(-1); }));
+$$('[data-home]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); show(-1); }));
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closePanel();
-  if (document.body.classList.contains('open') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (scrollY > innerHeight * 0.5 || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowRight' && cur < 3) show(cur + 1);
   if (e.key === 'ArrowLeft' && cur > -1) show(cur - 1);
 });
 show(-1);
 
-/* paneles */
-let lastFocus = null;
-function openPanel(id) {
-  $$('.panel').forEach((p) => p.classList.toggle('on', p.id === id));
-  document.body.classList.add('open'); lastFocus = document.activeElement;
-  const p = $('#' + id); setTimeout(() => p.querySelector('[data-close]').focus({ preventScroll: true }), 50);
-  history.replaceState(null, '', '#' + id);
-}
-function closePanel() {
-  if (!document.body.classList.contains('open')) return;
-  $$('.panel').forEach((p) => p.classList.remove('on')); document.body.classList.remove('open');
-  history.replaceState(null, '', location.pathname + location.search); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
-}
-$$('[data-open]').forEach((b) => b.addEventListener('click', () => openPanel(b.dataset.open)));
-$$('[data-close]').forEach((b) => b.addEventListener('click', closePanel));
-$('#scrim').addEventListener('click', closePanel);
-const h = location.hash.slice(1); if (['servicios', 'trabajos', 'contacto'].includes(h)) openPanel(h);
-if (/enviado=1/.test(location.search)) { openPanel('contacto'); $('#gracias').classList.add('show'); }
+/* encabezado sólido al bajar; flechas solo en la portada */
+const hdr = $('.hdr');
+addEventListener('scroll', () => hdr.classList.toggle('sc', scrollY > 40), { passive: true });
+if (/enviado=1/.test(location.search)) { $('#gracias').classList.add('show'); setTimeout(() => $('#contacto').scrollIntoView(), 300); }
 
 /* adjunto */
 const adj = $('#adj'), adjn = $('#adjn'), adjDef = adjn.textContent, drop = $('#drop');
