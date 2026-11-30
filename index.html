@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://benjapiumetti10-lang.github.io/RyM-Servicios/">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="rym3d.min.js?v=11">
+<link rel="modulepreload" href="rym3d.min.js?v=12">
 <link rel="preload" href="img/r/pieza.glb" as="fetch" crossorigin>
 <style>
 @font-face{font-family:"Plex";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -27,14 +27,14 @@
 
 /* RyM Servicios — una portada que se explica con clics. Grafito, líneas finas, un acento naranja. */
 :root{
-  --bg:#0c0d0e; --panel:#131518; --panel2:#17191c;
+  --bg:#0a0c0f; --panel:#12151a; --panel2:#171a20;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
   --fg:#ededeb; --fg2:#c7cace; --mute:#8f959e; --dim:#5f656d;
   --acc:#ff6a2b; --acc2:#ff8a55;
   --f:"Plex",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --m:"PlexMono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --e:cubic-bezier(.2,.8,.2,1);
-  --gx:max(28px,calc((100vw - 1180px) / 2 + 28px));
+  --gx:max(20px,calc((100vw - 1480px) / 2 + 32px));
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -61,26 +61,32 @@ p{margin:0}
 .lnk:hover{color:var(--fg);background:rgba(255,255,255,.05)}
 
 /* encabezado */
-.hdr{position:fixed;inset:0 0 auto;z-index:30;height:64px;padding-top:env(safe-area-inset-top,0px)}
-.hdr .in{height:64px;display:flex;align-items:center;gap:8px;padding:0 var(--gx)}
+.hdr{position:fixed;inset:0 0 auto;z-index:30;height:72px;padding-top:env(safe-area-inset-top,0px)}
+.hdr .in{height:72px;display:flex;align-items:center;gap:8px;padding:0 var(--gx)}
 .hdr .logo{margin-right:auto;display:flex;align-items:center}
-.hdr .logo img{height:30px;width:auto}
+.hdr .logo img{height:40px;width:auto}
 .hdr .ico{width:38px;padding:0}
 
 /* escenario */
-.stage{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr) auto;padding:64px var(--gx) 0}
-.copy{position:relative;align-self:center;max-width:480px;min-height:330px;display:grid}
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:minmax(0,1fr) auto;padding:72px var(--gx) 0}
+.copy{position:relative;align-self:center;max-width:560px;min-height:340px;display:grid;padding-bottom:4vh}
 .copy>*{grid-area:1/1}
 .view{opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .45s var(--e),transform .55s var(--e);display:grid;gap:18px;align-content:center}
 .view.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.08s}
 .kick{color:var(--mute);display:flex;align-items:center;gap:10px}
 .kick i{width:6px;height:6px;background:var(--acc);display:inline-block}
-.copy h1{font-size:clamp(34px,3.4vw,50px);line-height:1.08}
-.copy h2{font-size:clamp(30px,2.9vw,42px);line-height:1.1}
-.copy p.t{font-size:17px;color:var(--fg2);line-height:1.6;max-width:28em}
+.copy h1{font-size:clamp(36px,3.9vw,60px);line-height:1.05}
+.copy h2{font-size:clamp(32px,3.3vw,50px);line-height:1.08}
+.copy p.t{font-size:clamp(17px,1.25vw,19px);color:var(--fg2);line-height:1.6;max-width:30em}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .num{color:var(--acc)}
 .gl{position:relative;min-height:0}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 55% 60% at 66% 52%,rgba(255,106,43,.07),transparent 70%),
+  linear-gradient(rgba(140,170,210,.05) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(140,170,210,.05) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask:radial-gradient(ellipse 75% 80% at 62% 50%,#000 30%,transparent 80%);mask:radial-gradient(ellipse 75% 80% at 62% 50%,#000 30%,transparent 80%)}
+.stage>*{position:relative}
 .gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .gl canvas:active{cursor:grabbing}
 .gl::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 70% at 50% 50%,transparent 55%,var(--bg) 100%)}
@@ -110,12 +116,12 @@ p{margin:0}
 .meta{position:absolute;left:max(28px,env(safe-area-inset-left,0px));bottom:76px;color:var(--dim);display:none}
 
 /* secciones */
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 .hdr{transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .hdr.sc{background:rgba(12,13,14,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
 .more{color:var(--dim);margin-top:6px;transition:color .2s}
 .more:hover{color:var(--fg2)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1480px;margin:0 auto;padding:0 var(--gx)}
 .sec{padding:clamp(36px,4vw,56px) 0;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(24px,2.2vw,32px);line-height:1.15;margin-top:8px;max-width:22em}
 .sec .t{color:var(--fg2);font-size:16px;line-height:1.6;max-width:36em}
@@ -175,16 +181,52 @@ form .full{grid-column:1/-1}
 .ft a:hover{color:var(--fg)}
 .ft .soc{display:flex;gap:16px}
 .ft .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
-.ft img{height:26px;width:auto}
+.ft img{height:36px;width:auto}
+
+/* materiales: escala de producción */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.sh .t{justify-self:end;max-width:34em}
+.scale{margin-top:clamp(22px,2.5vw,32px)}
+.rule{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:12px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),var(--acc));position:relative}
+.rule i::after{content:"";position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--acc);border-right:0}
+.mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,transform .35s var(--e)}
+.mat:hover{border-color:var(--line2);transform:translateY(-3px)}
+.mi{position:relative;aspect-ratio:4/3;margin:0 -4px 6px;background:radial-gradient(ellipse 60% 55% at 50% 60%,rgba(255,255,255,.06),transparent 70%)}
+.mi img{position:absolute;left:6%;top:6%;width:88%;height:88%;max-width:none;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45));transition:transform .45s var(--e)}
+.mat:hover .mi img{transform:scale(1.05)}
+.mat b{font-weight:500;font-size:17px}
+.mat>span{color:var(--mute);font-size:14px;line-height:1.5;margin-bottom:8px}
+.q{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:3px}.dots i{width:14px;height:4px;border-radius:2px;background:var(--line2)}.dots i.on{background:var(--acc)}
+.q em{font-style:normal;color:var(--fg2);font-size:11px}
+.more3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.dd{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:5px;align-content:start}
+.dd b{font-weight:500;font-size:16px}.dd span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.parts{margin-top:clamp(24px,3vw,36px)}
+.pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
+.pg figure{margin:0;display:grid;gap:8px;justify-items:center;padding:14px 10px 12px;border-radius:12px;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(255,255,255,.045),transparent 72%)}
+.pg img{height:110px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.pg figcaption{font-size:14px;color:var(--fg2)}
+@media (max-width:900px){
+  .sh{grid-template-columns:minmax(0,1fr)}.sh .t{justify-self:start}
+  .mats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gx));padding:0 var(--gx) 6px;scrollbar-width:none}
+  .mats::-webkit-scrollbar{display:none}
+  .mat{flex:0 0 62%;scroll-snap-align:start}
+  .more3{grid-template-columns:minmax(0,1fr)}
+  .pg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg img{height:78px}.pg figcaption{font-size:13px}
+}
 
 @media (max-width:900px){
+  .hdr,.hdr .in{height:64px}
   .hdr .in{padding:0 max(16px,env(safe-area-inset-left,0px))}
-  .hdr .logo img{height:26px}
+  .hdr .logo img{height:32px}
   .hdr .hide-s{display:none}
-  .stage{display:flex;flex-direction:column;height:auto;min-height:0;padding:60px 0 0}
+  .stage{display:flex;flex-direction:column;height:auto;min-height:0;padding:64px 0 0}
   .gl{flex:none;height:min(330px,46svh)}
   .copy{align-self:stretch;max-width:none;min-height:0;padding:8px max(18px,env(safe-area-inset-left,0px)) 4px;flex:none}
-  .copy h1{font-size:30px}
+  .copy h1{font-size:32px}
   .copy h2{font-size:27px}
   .copy p.t{font-size:16px}
   .view{gap:14px;align-content:start}
@@ -205,7 +247,6 @@ form .full{grid-column:1/-1}
   .direct a,.direct div{grid-template-columns:minmax(0,1fr) auto}
   .direct .mono{grid-column:1/-1;margin-bottom:-6px}
   .list div{grid-template-columns:minmax(0,1fr);gap:2px}
-  .wrap{padding:0 max(18px,env(safe-area-inset-left,0px))}
   .two,.cols{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -262,7 +303,7 @@ form .full{grid-column:1/-1}
     <div class="view" data-v="2">
       <p class="mono num">03 / 05 · El modelo</p>
       <h2>Hacemos el modelo.</h2>
-      <p class="t">Una copia exacta de la pieza, preparada para el molde. En madera, aluminio, resina, telgopor o impresión 3D.</p>
+      <p class="t">No es una copia exacta: lleva la contracción del metal, ángulos de salida y sobremedida para mecanizar. En madera, aluminio, resina, telgopor o impresión 3D.</p>
       <div class="only-m"><button class="btn sm" type="button" data-go="3">Siguiente paso <span class="ar">→</span></button></div>
     </div>
     <div class="view" data-v="3">
@@ -320,29 +361,35 @@ form .full{grid-column:1/-1}
 
 <section class="sec" id="servicios">
   <div class="wrap">
-    <p class="kick mono"><i></i>Qué hacemos</p>
-    <h2>El modelo justo para cada pieza.</h2>
-    <p class="t" style="margin-top:12px">Elegimos el material según cuántas piezas necesite. Hacemos modelos para válvulas, bombas, compresores, poleas, sinfines y piezas especiales.</p>
-    <div class="defs">
-      <div><b>¿Qué es un modelo?</b><span>Una copia de la pieza que se usa para formar el molde de arena. Con un mismo modelo se funden muchas piezas.</span></div>
-      <div><b>¿Y una caja de noyo?</b><span>El molde del noyo: el bloque de arena que deja los huecos de adentro de la pieza.</span></div>
+    <div class="sh">
+      <div><p class="kick mono"><i></i>Qué hacemos</p><h2>El modelo justo para cada pieza.</h2></div>
+      <p class="t">El material del modelo depende de cuántas piezas va a fundir. Le recomendamos el que rinde más para su producción.</p>
     </div>
-    <div class="cols">
-      <div><p class="mono sub">Materiales del modelo</p>
-        <div class="list">
-          <div><b>Madera</b><span>Producción media. Laqueada, con portadas.</span></div>
-          <div><b>Aluminio</b><span>Series largas. No se deforma.</span></div>
-          <div><b>Resina epoxi</b><span>Estable, resiste el desgaste.</span></div>
-          <div><b>Telgopor</b><span>Piezas grandes o unitarias.</span></div>
-          <div><b>Impresión 3D</b><span>Desarrollos y reposiciones rápidas.</span></div>
-        </div></div>
-      <div><p class="mono sub">También</p>
-        <div class="list">
-          <div><b>Cajas de noyo</b><span>Para los huecos interiores. También shell molding.</span></div>
-          <div><b>Placas modelo</b><span>Varias piezas por placa, para moldeo en serie.</span></div>
-          <div><b>Diseño 3D</b><span>Desde un croquis, fotos o la muestra.</span></div>
-          <div><b>Fundición</b><span>Coordinada con fundiciones de la zona o la suya.</span></div>
-        </div></div>
+    <div class="scale">
+      <div class="rule mono" aria-hidden="true"><span>Pocas piezas</span><i></i><span>Muchas piezas</span></div>
+      <div class="mats">
+      <article class="mat"><div class="mi"><img src="img/x/telgopor.webp" alt="Modelo en telgopor" loading="lazy"></div><b>Telgopor</b><span>Piezas grandes o únicas. Rápido y económico.</span><p class="q"><span class="dots" aria-label="1 de 5"><i class="on"></i><i></i><i></i><i></i><i></i></span><em class="mono">Unitaria</em></p></article>
+      <article class="mat"><div class="mi"><img src="img/x/impresos-3d.webp" alt="Modelo en impresión 3d" loading="lazy"></div><b>Impresión 3D</b><span>Prototipos, desarrollos y reposiciones.</span><p class="q"><span class="dots" aria-label="2 de 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><em class="mono">Prototipos</em></p></article>
+      <article class="mat"><div class="mi"><img src="img/x/b_madera.webp" alt="Modelo en madera" loading="lazy"></div><b>Madera</b><span>Laqueada, con portadas. La más usada.</span><p class="q"><span class="dots" aria-label="3 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><em class="mono">Producción media</em></p></article>
+      <article class="mat"><div class="mi"><img src="img/x/epoxi.webp" alt="Modelo en resina epoxi" loading="lazy"></div><b>Resina epoxi</b><span>Estable y resistente al desgaste.</span><p class="q"><span class="dots" aria-label="4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><em class="mono">Series</em></p></article>
+      <article class="mat"><div class="mi"><img src="img/x/modelo-aluminio.webp" alt="Modelo en aluminio" loading="lazy"></div><b>Aluminio</b><span>No se deforma. Para años de uso.</span><p class="q"><span class="dots" aria-label="5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><em class="mono">Series largas</em></p></article>
+      </div>
+    </div>
+    <div class="more3">
+      <div class="dd"><b>¿Qué es un modelo?</b><span>La forma de la pieza, algo más grande para compensar la contracción y con salida para desmoldar. Con un mismo modelo se funden muchas piezas.</span></div>
+      <div class="dd"><b>¿Y una caja de noyo?</b><span>El molde del noyo: el bloque de arena que forma los huecos de adentro de la pieza. También en shell molding.</span></div>
+      <div class="dd"><b>También hacemos</b><span>Placas modelo para moldeo en serie, diseño 3D desde un croquis o la muestra, y coordinamos la fundición con talleres de la zona o el suyo.</span></div>
+    </div>
+    <div class="parts">
+      <p class="mono sub">Piezas que modelamos</p>
+      <div class="pg">
+      <figure><img src="img/x/valvula.webp" alt="Válvulas" loading="lazy"><figcaption>Válvulas</figcaption></figure>
+      <figure><img src="img/x/carcasa-bomba.webp" alt="Bombas" loading="lazy"><figcaption>Bombas</figcaption></figure>
+      <figure><img src="img/x/polea.webp" alt="Poleas" loading="lazy"><figcaption>Poleas</figcaption></figure>
+      <figure><img src="img/x/sinfin.webp" alt="Sinfines" loading="lazy"><figcaption>Sinfines</figcaption></figure>
+      <figure><img src="img/x/cuerpo-bridado.webp" alt="Cuerpos bridados" loading="lazy"><figcaption>Cuerpos bridados</figcaption></figure>
+      <figure><img src="img/x/placa-modelo.webp" alt="Placas modelo" loading="lazy"><figcaption>Placas modelo</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -419,7 +466,7 @@ form .full{grid-column:1/-1}
 
 
 <script type="module">
-import { initStory } from './rym3d.min.js?v=11';
+import { initStory } from './rym3d.min.js?v=12';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* 3D */
