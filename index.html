@@ -121,7 +121,7 @@ p{margin:0}
 .sub{color:var(--mute);margin-bottom:-12px}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pics figure{margin:0;display:grid;gap:6px}
-.pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#ddd}
+.pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#e8e8e6}
 .pics figcaption{font-size:13.5px;color:var(--mute)}
 .pics .w{grid-column:1/-1}
 .pics .w img{aspect-ratio:auto}
@@ -159,6 +159,7 @@ form .full{grid-column:1/-1}
   .copy h2{font-size:27px}
   .copy p.t{font-size:16px}
   .view{gap:14px;align-content:start}
+  .view:not(.on){position:absolute;left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));top:8px}
   .stepper{margin:0;background:rgba(12,13,14,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);grid-template-columns:repeat(4,minmax(0,1fr));padding:0 max(12px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px)}
   .st{padding:12px 6px 12px 0;text-align:center;justify-items:center}
   .st::before{right:6px}
