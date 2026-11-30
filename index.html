@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://benjapiumetti10-lang.github.io/RyM-Servicios/">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="rym3d.min.js?v=7">
+<link rel="modulepreload" href="rym3d.min.js?v=8">
 <link rel="preload" href="img/r/despiece.glb" as="fetch" crossorigin>
 <style>
 @font-face{font-family:"Plex";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -111,29 +111,38 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .more{color:var(--dim);margin-top:6px;transition:color .2s}
 .more:hover{color:var(--fg2)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-left,0px))}
-.sec{padding:clamp(64px,8vw,104px) 0;border-top:1px solid var(--line)}
-.sec h2{font-size:clamp(28px,2.6vw,38px);line-height:1.12;margin-top:12px;max-width:20em}
+.sec{padding:clamp(44px,5vw,72px) 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(26px,2.4vw,34px);line-height:1.14;margin-top:10px;max-width:22em}
 .sec .t{color:var(--fg2);font-size:16.5px;line-height:1.65;max-width:34em}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .txt{display:grid;gap:14px;align-content:start}
 .ph1{margin:0;display:grid;gap:8px}
 .ph1 img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto}
 .ph1 figcaption,.note{font-size:13px;color:var(--dim)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
-.facts div{display:grid;gap:3px;padding:18px 18px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.facts div{display:grid;gap:3px;padding:14px 18px 0 0}
 .facts b{font-weight:500;font-size:17px}
 .facts span{color:var(--mute);font-size:14px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);margin-top:20px}
 .sub{color:var(--mute);margin-bottom:10px}
 .list{border-top:1px solid var(--line)}
-.list div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .list b{font-weight:500}
 .list span{color:var(--mute)}
-.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
 .pics figure{margin:0;display:grid;gap:8px}
 .pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#e8e8e6}
 .pics figcaption{font-size:14px;color:var(--fg2)}
-.note{margin-top:14px}
+.note{margin-top:10px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.defs div{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px;display:grid;gap:4px}
+.defs b{font-weight:500;font-size:15.5px}
+.defs span{color:var(--mute);font-size:14.5px;line-height:1.5}
+.igh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.ig a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--panel)}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--e),opacity .3s}
+.ig a:hover img{transform:scale(1.04)}
 .direct{border-top:1px solid var(--line);margin-top:8px}
 .direct a,.direct div{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .direct a:hover b{color:var(--acc)}
@@ -158,6 +167,8 @@ form .full{grid-column:1/-1}
 .thanks{display:none;color:var(--acc);font-weight:500}
 .thanks.show{display:block}
 .ft{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:13.5px}
+.ft a:hover{color:var(--fg)}
+.ft .soc{display:flex;gap:16px}
 .ft .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .ft img{height:26px;width:auto}
 
@@ -188,6 +199,9 @@ form .full{grid-column:1/-1}
   .two,.cols{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .defs{grid-template-columns:minmax(0,1fr)}
+  .ig{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .igh .btn{height:36px}
   .sec .t{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -204,6 +218,7 @@ form .full{grid-column:1/-1}
     <a class="lnk hide-s" href="#nosotros">Nosotros</a>
     <a class="lnk hide-s" href="#servicios">Qué hacemos</a>
     <a class="lnk hide-s" href="#trabajos">Trabajos</a>
+    <a class="btn sm ico hide-s" href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn sm ico" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
     <a class="btn sm pri" href="#contacto">Cotizar</a>
   </div>
@@ -290,6 +305,10 @@ form .full{grid-column:1/-1}
     <p class="kick mono"><i></i>Qué hacemos</p>
     <h2>El modelo justo para cada pieza.</h2>
     <p class="t" style="margin-top:12px">Elegimos el material según cuántas piezas necesite. Hacemos modelos para válvulas, bombas, compresores, poleas, sinfines y piezas especiales.</p>
+    <div class="defs">
+      <div><b>¿Qué es un modelo?</b><span>Una copia de la pieza que se usa para formar el molde de arena. Con un mismo modelo se funden muchas piezas.</span></div>
+      <div><b>¿Y una caja de noyo?</b><span>El molde del noyo: el bloque de arena que deja los huecos de adentro de la pieza.</span></div>
+    </div>
     <div class="cols">
       <div><p class="mono sub">Materiales del modelo</p>
         <div class="list">
@@ -321,6 +340,15 @@ form .full{grid-column:1/-1}
       <figure><img src="img/real/modelo-palanca.jpg" alt="Modelo pintado con portadas en negro" loading="lazy" width="1200" height="900"><figcaption>Modelo con portadas</figcaption></figure>
     </div>
     <p class="note">Por confidencialidad no mostramos piezas ni planos de clientes.</p>
+    <div class="igh"><p class="mono sub" style="margin:0">Más en Instagram</p><a class="btn sm" href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@rymservicios_sf</a></div>
+    <div class="ig">
+      <a href="https://www.instagram.com/rymservicios_sf/p/DgN_VKNADa5/" target="_blank" rel="noopener"><img src="img/ig/DgN_VKNADa5.webp" alt="Modelo y caja de noyo, recién terminados" loading="lazy" width="640" height="800"></a>
+      <a href="https://www.instagram.com/rymservicios_sf/p/Df40bd4m9Zn/" target="_blank" rel="noopener"><img src="img/ig/Df40bd4m9Zn.webp" alt="Modelo grande en telgopor para fundición" loading="lazy" width="640" height="800"></a>
+      <a href="https://www.instagram.com/rymservicios_sf/reel/Dfw_vJ8AF2C/" target="_blank" rel="noopener"><img src="img/ig/Dfw_vJ8AF2C.webp" alt="Así nace un enfriador de camiones y tractores" loading="lazy" width="640" height="800"></a>
+      <a href="https://www.instagram.com/rymservicios_sf/p/DfowQ0RAver/" target="_blank" rel="noopener"><img src="img/ig/DfowQ0RAver.webp" alt="Toda pieza fundida empezó siendo un modelo" loading="lazy" width="640" height="800"></a>
+      <a href="https://www.instagram.com/rymservicios_sf/p/Dfot1bmG9_8/" target="_blank" rel="noopener"><img src="img/ig/Dfot1bmG9_8.webp" alt="Sin plano no importa: con una foto o un croquis alcanza" loading="lazy" width="640" height="800"></a>
+      <a href="https://www.instagram.com/rymservicios_sf/reel/DfotOXrAAEc/" target="_blank" rel="noopener"><img src="img/ig/DfotOXrAAEc.webp" alt="¿Tenés una idea? Video del proceso" loading="lazy" width="640" height="800"></a>
+    </div>
   </div>
 </section>
 
@@ -333,6 +361,7 @@ form .full{grid-column:1/-1}
       <div class="direct">
         <a href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+54 9 3564 47-6372</b><i>↗</i></a>
         <a href="mailto:rymservicios.sf@gmail.com"><span class="mono">Correo</span><b>rymservicios.sf@gmail.com</b><i>↗</i></a>
+        <a href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener"><span class="mono">Instagram</span><b>@rymservicios_sf</b><i>↗</i></a>
         <div><span class="mono">Taller</span><b>Resistencia 234, San Francisco, Córdoba</b><i></i></div>
       </div>
     </div>
@@ -365,18 +394,19 @@ form .full{grid-column:1/-1}
   <div class="wrap">
     <img src="img/logo-blanco.svg" alt="RyM Servicios" width="125" height="28">
     <span>Modelería industrial · San Francisco, Córdoba</span>
+    <span class="soc"><a href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5493564476372" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:rymservicios.sf@gmail.com">Correo</a></span>
     <span>© 2026 RyM Servicios</span>
   </div>
 </footer>
 
 
 <script type="module">
-import { initStory } from './rym3d.min.js?v=7';
+import { initStory } from './rym3d.min.js?v=8';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* 3D */
 let story = { go() {} };
-try { story = initStory($('#gl'), 'img/r/despiece.glb'); } catch (e) { $('#gl').classList.add('error'); }
+try { story = initStory($('#gl'), 'img/r/despiece.glb', 'img/r/antes.jpg'); } catch (e) { $('#gl').classList.add('error'); }
 
 /* pasos */
 let cur = -1;
