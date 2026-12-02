@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://benjapiumetti10-lang.github.io/RyM-Servicios/">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="rym3d.min.js?v=14">
+<link rel="modulepreload" href="rym3d.min.js?v=15">
 <link rel="preload" href="img/r/pieza.glb" as="fetch" crossorigin>
 <style>
 @font-face{font-family:"Plex";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -183,6 +183,52 @@ form .full{grid-column:1/-1}
 .ft .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .ft img{height:36px;width:auto}
 
+/* nosotros: bento */
+.nh{max-width:980px}
+.sec h2.big{font-size:clamp(28px,3.4vw,50px);line-height:1.06;letter-spacing:-.02em;max-width:20em}
+.bento{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:12px;margin-top:clamp(20px,2.5vw,32px)}
+.bx{position:relative;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));padding:22px;overflow:hidden}
+.b-ph{grid-row:span 2;margin:0;padding:0;background:#e9e8e4}
+.b-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.b-ph figcaption{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:8px;background:rgba(10,12,15,.72);color:#e9edf2;font-size:11px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.b-num{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 90% at 100% 0%,rgba(255,106,43,.22),transparent 60%),linear-gradient(160deg,var(--panel2),var(--panel))}
+.b-num b{font-size:clamp(72px,8vw,120px);line-height:.85;font-weight:500;letter-spacing:-.04em}
+.b-num sup{font-size:.4em;color:var(--acc);vertical-align:top;margin-left:2px}
+.b-num span,.b-loc span:last-child{color:var(--fg2);font-size:15px}
+.b-loc{display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.b-loc .mono{color:var(--acc);font-size:11px;margin-bottom:auto}
+.b-loc b{font-weight:500;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.b-txt{grid-column:span 2;display:grid;gap:10px;align-content:center}
+.b-txt p{color:var(--fg2);font-size:clamp(15px,1.1vw,17px);line-height:1.6;max-width:44em;margin:0}
+.b-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px;padding:4px 0 0;min-height:0;background:none;border:0;border-radius:0}
+.b-chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:14px;color:var(--fg2)}
+/* qué hacemos: ficha técnica */
+.sv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sv-ph{margin:20px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9e8e4;position:relative}
+.sv-ph img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
+.sv-ph figcaption{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:7px;background:rgba(10,12,15,.72);color:#e9edf2;font-size:11px}
+.tblw{overflow-x:auto}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec th,.spec td{text-align:left;padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.spec thead th{font-size:11px;font-weight:400;color:var(--mute);padding-top:0}
+.spec tbody th{font-weight:500;font-size:18px;white-space:nowrap}
+.spec td{color:var(--fg2)}
+.spec tbody tr{transition:background .2s}
+.spec tbody tr:hover{background:linear-gradient(90deg,rgba(255,106,43,.07),transparent)}
+.dur{display:inline-flex;gap:3px}.dur i{width:16px;height:5px;border-radius:2px;background:var(--line2)}.dur i.on{background:var(--acc)}
+.dl{display:grid;gap:0;margin:24px 0 0}
+.dl div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.dl dt{font-weight:500}.dl dd{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+@media (max-width:900px){
+  .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto}
+  .b-ph{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+  .b-txt{grid-column:1/-1}
+  .b-num,.b-loc{min-height:150px}
+  .sv{grid-template-columns:minmax(0,1fr)}
+  .spec{font-size:14px}.spec tbody th{font-size:15px}.dur i{width:10px}
+  .dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
 /* recorrido guiado: barrido de los 5 pasos + avance automático */
 .stepper.attract .st::before{animation:sweep 3.4s var(--e) infinite;animation-delay:calc(var(--i) * .16s)}
 .stepper.attract .st .mono,.stepper.attract .st b{animation:lit 3.4s infinite;animation-delay:calc(var(--i) * .16s)}
@@ -287,7 +333,7 @@ form .full{grid-column:1/-1}
     <a class="logo" href="#" data-home aria-label="RyM Servicios, inicio"><img src="img/logo-blanco.svg" alt="RyM Servicios · Modelería industrial" width="134" height="30"></a>
     <a class="lnk hide-s" href="#nosotros">Nosotros</a>
     <a class="lnk hide-s" href="#servicios">Qué hacemos</a>
-    <a class="lnk hide-s" href="#trabajos">Trabajos</a>
+    <a class="lnk hide-s" href="#instagram">Instagram</a>
     <a class="btn sm ico hide-s" href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn sm ico" href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
     <a class="btn sm pri" href="#contacto">Cotizar</a>
@@ -360,60 +406,46 @@ form .full{grid-column:1/-1}
 </div>
 
 <section class="sec" id="nosotros">
-  <div class="wrap two">
-    <div class="txt">
-      <p class="kick mono"><i></i>Nosotros</p>
-      <h2>Un taller de modelería con más de 40 años de oficio.</h2>
-      <p class="t">Somos RyM Servicios, de San Francisco, Córdoba. Hacemos modelos y cajas de noyo para fundiciones e industrias de la región, desde una pieza única hasta producción en serie.</p>
-      <p class="t">Sumamos el oficio del modelista al diseño 3D: dibujamos cada pieza con la última tecnología en diseño 3D antes de fabricarla, para que el modelo salga exacto la primera vez.</p>
-    </div>
-    <figure class="ph1"><img src="img/real/proceso-completo.jpg" alt="Pieza de muestra hecha en el taller, del plano a la pieza en aluminio" loading="lazy" width="1600" height="1360"><figcaption>Una pieza de muestra hecha en el taller, del plano al aluminio.</figcaption></figure>
-  </div>
   <div class="wrap">
-    <div class="facts">
-      <div><b>+40 años</b><span>en modelería industrial</span></div>
-      <div><b>Diseño 3D propio</b><span>Última tecnología</span></div>
-      <div><b>Sin plano también</b><span>con un croquis, fotos o la pieza</span></div>
-      <div><b>San Francisco, Córdoba</b><span>visitamos su planta en la zona</span></div>
+    <div class="nh">
+      <p class="kick mono"><i></i>Nosotros</p>
+      <h2 class="big">Más de 40 años dándole forma a las piezas que funde la industria.</h2>
+    </div>
+    <div class="bento">
+      <figure class="bx b-ph"><img src="img/real/proceso-completo.jpg" alt="Pieza de muestra hecha en el taller, del plano a la pieza en aluminio" loading="lazy" width="1600" height="1360"><figcaption class="mono">Del plano al aluminio · hecho en el taller</figcaption></figure>
+      <div class="bx b-num"><b>40<sup>+</sup></b><span>años de oficio en modelería industrial</span></div>
+      <div class="bx b-loc"><span class="mono">Base</span><b>San Francisco, Córdoba</b><span>Visitamos su planta en la zona.</span></div>
+      <div class="bx b-txt"><p>Somos RyM Servicios. Hacemos modelos y cajas de noyo para fundiciones e industrias, desde una pieza única hasta producción en serie.</p><p>Unimos el oficio del modelista con diseño 3D de última tecnología: cada pieza se dibuja y se aprueba antes de fabricarla, para que el modelo salga bien la primera vez.</p></div>
+      <div class="bx b-chips"><span>Sin plano también</span><span>Croquis, fotos o la pieza</span><span>Pieza única o en serie</span><span>Se adapta a su fundición</span></div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="servicios">
-  <div class="wrap">
-    <div class="sh">
-      <div><p class="kick mono"><i></i>Qué hacemos</p><h2>El modelo justo para cada pieza.</h2></div>
-      <p class="t">El material del modelo depende de cuántas piezas va a fundir. Le recomendamos el que rinde más para su producción.</p>
+  <div class="wrap sv">
+    <div class="sv-l">
+      <p class="kick mono"><i></i>Qué hacemos</p>
+      <h2>El modelo justo para cada pieza.</h2>
+      <p class="t">El material depende de cuántas piezas va a fundir. Le recomendamos el que más rinde para su producción.</p>
+      <figure class="sv-ph"><img src="img/real/modelo-caja-noyo.jpg" alt="Modelo y caja de noyo hechos en el taller" loading="lazy" width="1200" height="900"><figcaption class="mono">Modelo y caja de noyo · taller RyM</figcaption></figure>
     </div>
-    <div class="scale">
-      <div class="rule mono" aria-hidden="true"><span>Pocas piezas</span><i></i><span>Muchas piezas</span></div>
-      <div class="mats">
-      <article class="mat"><div class="mi"><img src="img/x/telgopor.webp" alt="Modelo en telgopor" loading="lazy"></div><b>Telgopor</b><span>Piezas grandes o únicas. Rápido y económico.</span><p class="q"><span class="dots" aria-label="1 de 5"><i class="on"></i><i></i><i></i><i></i><i></i></span><em class="mono">Unitaria</em></p></article>
-      <article class="mat"><div class="mi"><img src="img/x/impresos-3d.webp" alt="Modelo en impresión 3d" loading="lazy"></div><b>Impresión 3D</b><span>Prototipos, desarrollos y reposiciones.</span><p class="q"><span class="dots" aria-label="2 de 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><em class="mono">Prototipos</em></p></article>
-      <article class="mat"><div class="mi"><img src="img/x/b_madera.webp" alt="Modelo en madera" loading="lazy"></div><b>Madera</b><span>Laqueada, con portadas. La más usada.</span><p class="q"><span class="dots" aria-label="3 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><em class="mono">Producción media</em></p></article>
-      <article class="mat"><div class="mi"><img src="img/x/epoxi.webp" alt="Modelo en resina epoxi" loading="lazy"></div><b>Resina epoxi</b><span>Estable y resistente al desgaste.</span><p class="q"><span class="dots" aria-label="4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><em class="mono">Series</em></p></article>
-      <article class="mat"><div class="mi"><img src="img/x/modelo-aluminio.webp" alt="Modelo en aluminio" loading="lazy"></div><b>Aluminio</b><span>No se deforma. Para años de uso.</span><p class="q"><span class="dots" aria-label="5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><em class="mono">Series largas</em></p></article>
-      </div>
-    </div>
-    <div class="more3">
-      <div class="dd"><b>¿Qué es un modelo?</b><span>La forma de la pieza, algo más grande para compensar la contracción y con salida para desmoldar. Con un mismo modelo se funden muchas piezas.</span></div>
-      <div class="dd"><b>¿Y una caja de noyo?</b><span>El molde del noyo: el bloque de arena que forma los huecos de adentro de la pieza. También en shell molding.</span></div>
-      <div class="dd"><b>También hacemos</b><span>Placas modelo para moldeo en serie, diseño 3D desde un croquis o la muestra, y coordinamos la fundición con talleres de la zona o el suyo.</span></div>
+    <div class="sv-r">
+      <div class="tblw"><table class="spec">
+        <thead><tr><th scope="col" class="mono">Material</th><th scope="col" class="mono">Ideal para</th><th scope="col" class="mono">Duración</th></tr></thead>
+        <tbody><tr><th scope="row">Telgopor</th><td>Piezas grandes o únicas</td><td><span class="dur" aria-label="1 de 5"><i class=on></i><i></i><i></i><i></i><i></i></span></td></tr><tr><th scope="row">Impresión 3D</th><td>Prototipos y reposiciones</td><td><span class="dur" aria-label="2 de 5"><i class=on></i><i class=on></i><i></i><i></i><i></i></span></td></tr><tr><th scope="row">Madera</th><td>Producción media</td><td><span class="dur" aria-label="3 de 5"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></td></tr><tr><th scope="row">Resina epoxi</th><td>Series, resiste el desgaste</td><td><span class="dur" aria-label="4 de 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></td></tr><tr><th scope="row">Aluminio</th><td>Series largas, no se deforma</td><td><span class="dur" aria-label="5 de 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></td></tr></tbody>
+      </table></div>
+      <dl class="dl">
+        <div><dt>¿Qué es un modelo?</dt><dd>La forma de la pieza, algo más grande para compensar la contracción y con salida para desmoldar. Con un mismo modelo se funden muchas piezas.</dd></div>
+        <div><dt>¿Y una caja de noyo?</dt><dd>El molde del noyo: la arena que forma los huecos de adentro de la pieza. También en shell molding.</dd></div>
+        <div><dt>También hacemos</dt><dd>Placas modelo para moldeo en serie, diseño 3D desde un croquis o la muestra, y coordinamos la fundición con talleres de la zona o el suyo.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="sec" id="trabajos">
+<section class="sec" id="instagram">
   <div class="wrap">
-    <p class="kick mono"><i></i>Trabajos</p>
-    <div class="pics">
-      <figure><img src="img/real/modelo-terminado.jpg" alt="Modelo terminado y pintado" loading="lazy" width="1200" height="900"><figcaption>Modelo terminado</figcaption></figure>
-      <figure><img src="img/real/pieza-aluminio.jpg" alt="Pieza en aluminio fundida a partir del modelo" loading="lazy" width="1200" height="900"><figcaption>La pieza en aluminio</figcaption></figure>
-      <figure><img src="img/real/modelo-caja-noyo.jpg" alt="Modelo y caja de noyo" loading="lazy" width="1200" height="900"><figcaption>Modelo y caja de noyo</figcaption></figure>
-      <figure><img src="img/real/modelo-palanca.jpg" alt="Modelo pintado con portadas en negro" loading="lazy" width="1200" height="900"><figcaption>Modelo con portadas</figcaption></figure>
-    </div>
-    <p class="note">Por confidencialidad no mostramos piezas ni planos de clientes.</p>
-    <div class="igh"><p class="mono sub" style="margin:0">Más en Instagram</p><a class="btn sm" href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@rymservicios_sf</a></div>
+    <div class="igh"><p class="kick mono" style="margin:0"><i></i>En el taller · Instagram</p><a class="btn sm" href="https://www.instagram.com/rymservicios_sf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@rymservicios_sf</a></div>
     <div class="ig">
       <a href="https://www.instagram.com/rymservicios_sf/p/DgN_VKNADa5/" target="_blank" rel="noopener"><img src="img/ig/DgN_VKNADa5.webp" alt="Modelo y caja de noyo, recién terminados" loading="lazy" width="640" height="800"></a>
       <a href="https://www.instagram.com/rymservicios_sf/p/Df40bd4m9Zn/" target="_blank" rel="noopener"><img src="img/ig/Df40bd4m9Zn.webp" alt="Modelo grande en telgopor para fundición" loading="lazy" width="640" height="800"></a>
@@ -474,7 +506,7 @@ form .full{grid-column:1/-1}
 
 
 <script type="module">
-import { initStory } from './rym3d.min.js?v=14';
+import { initStory } from './rym3d.min.js?v=15';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* 3D */
@@ -493,7 +525,7 @@ function show(i) {
   story.go(Math.max(0, i));
 }
 /* recorrido automático: arranca solo o con el botón; cualquier clic manual lo detiene */
-const stepper = $('.stepper'), DUR = 7000; let tourT = 0, touring = false, autoT = 0;
+const stepper = $('.stepper'), DUR = 4300; let tourT = 0, touring = false, autoT = 0;
 steps.forEach((s, k) => s.style.setProperty('--i', k)); stepper.style.setProperty('--dur', DUR + 'ms');
 function tick() { clearTimeout(tourT); if (!touring) return; if (cur >= 4) { stopTour(); return; }
   tourT = setTimeout(() => { if (!touring) return; if (scrollY > innerHeight * .5 || document.hidden) { tick(); return; } show(cur + 1); restartBar(); tick(); }, DUR); }
