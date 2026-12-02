@@ -229,6 +229,57 @@ form .full{grid-column:1/-1}
   .dl div{grid-template-columns:minmax(0,1fr);gap:4px}
 }
 
+/* nosotros + comparador */
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ab-l .t{margin-top:14px;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:24px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stats div{background:var(--bg);padding:18px 20px;display:grid;gap:2px}
+.stats b{font-size:clamp(36px,3.6vw,52px);font-weight:500;line-height:1;letter-spacing:-.03em}
+.stats em{font-style:normal;font-size:.42em;color:var(--acc);margin-left:3px;letter-spacing:0}
+.stats span{color:var(--mute);font-size:14px}
+.cmp{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#ecebe7;aspect-ratio:4/3;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.hdl{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--acc);pointer-events:none}
+.hdl::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--acc);color:#160700;display:grid;place-items:center;font:600 16px/1 var(--f);letter-spacing:2px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lab{position:absolute;top:14px;padding:6px 10px;border-radius:8px;background:rgba(10,12,15,.75);color:#e9edf2;font-size:11px;pointer-events:none}
+.lab.l{left:14px}.lab.r{right:14px}
+.cmp figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(10,12,15,.78));color:#dfe4ea;font-size:14px;pointer-events:none}
+.cmp figcaption b{color:#fff;font-weight:500}
+/* qué hacemos: calculadora */
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.sh2 .t{max-width:34em;justify-self:end}
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);margin-top:clamp(22px,3vw,36px);align-items:start}
+.q1{color:var(--mute);margin:0 0 10px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:22px}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--fg2);font:500 15px/1 var(--f);cursor:pointer;transition:all .25s var(--e)}
+.seg button:hover{border-color:var(--fg2);color:var(--fg)}
+.seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#160700}
+.res{position:sticky;top:96px;border-radius:20px;padding:26px;border:1px solid var(--line);background:radial-gradient(110% 80% at 100% 0%,rgba(255,106,43,.16),transparent 60%),linear-gradient(160deg,var(--panel2),var(--panel));display:grid;gap:12px}
+.res>.mono{color:var(--acc);margin:0}
+#rm{font-size:clamp(38px,4vw,58px);font-weight:500;line-height:1;letter-spacing:-.03em;transition:opacity .2s}
+#rw{color:var(--fg2);font-size:16px;line-height:1.55;margin:0;min-height:3.1em}
+.durw{display:flex;align-items:center;gap:12px}.durw .mono{color:var(--mute);font-size:11px}
+.res .dur i{width:22px;height:6px;transition:background .3s}
+.ladder{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ladder li{font-size:13px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:all .25s}
+.ladder li.on{border-color:var(--acc);color:var(--fg);background:rgba(255,106,43,.12)}
+.res .btn{justify-self:start;margin-top:4px}
+@media (max-width:900px){
+  .ab,.sh2,.calc{grid-template-columns:minmax(0,1fr)}
+  .sh2 .t{justify-self:start}
+  .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seg button{height:44px;font-size:14px}
+  .res{position:static}
+  .cmp{order:-1}
+  .calc{display:flex;flex-direction:column;gap:0}
+  .ctl{display:contents}
+  .res{order:2;margin-bottom:20px}
+  .calc .dl{order:3;margin-top:0}
+}
+
 /* recorrido guiado: barrido de los 5 pasos + avance automático */
 .stepper.attract .st::before{animation:sweep 3.4s var(--e) infinite;animation-delay:calc(var(--i) * .16s)}
 .stepper.attract .st .mono,.stepper.attract .st b{animation:lit 3.4s infinite;animation-delay:calc(var(--i) * .16s)}
@@ -406,39 +457,55 @@ form .full{grid-column:1/-1}
 </div>
 
 <section class="sec" id="nosotros">
-  <div class="wrap">
-    <div class="nh">
+  <div class="wrap ab">
+    <div class="ab-l">
       <p class="kick mono"><i></i>Nosotros</p>
-      <h2 class="big">Más de 40 años dándole forma a las piezas que funde la industria.</h2>
+      <h2 class="big">Más de 40 años haciendo modelos para fundición.</h2>
+      <p class="t">Somos RyM Servicios, un taller de modelería de San Francisco, Córdoba. Hacemos modelos y cajas de noyo para fundiciones e industrias, desde una pieza única hasta producción en serie, con diseño 3D de última tecnología y el oficio de siempre.</p>
+      <div class="stats">
+        <div><b>40<em>+</em></b><span>años de oficio</span></div>
+        <div><b>5</b><span>materiales de modelo</span></div>
+        <div><b>3D</b><span>diseño propio, usted aprueba</span></div>
+        <div><b>150<em>km</em></b><span>visitamos su planta</span></div>
+      </div>
     </div>
-    <div class="bento">
-      <figure class="bx b-ph"><img src="img/real/proceso-completo.jpg" alt="Pieza de muestra hecha en el taller, del plano a la pieza en aluminio" loading="lazy" width="1600" height="1360"><figcaption class="mono">Del plano al aluminio · hecho en el taller</figcaption></figure>
-      <div class="bx b-num"><b>40<sup>+</sup></b><span>años de oficio en modelería industrial</span></div>
-      <div class="bx b-loc"><span class="mono">Base</span><b>San Francisco, Córdoba</b><span>Visitamos su planta en la zona.</span></div>
-      <div class="bx b-txt"><p>Somos RyM Servicios. Hacemos modelos y cajas de noyo para fundiciones e industrias, desde una pieza única hasta producción en serie.</p><p>Unimos el oficio del modelista con diseño 3D de última tecnología: cada pieza se dibuja y se aprueba antes de fabricarla, para que el modelo salga bien la primera vez.</p></div>
-      <div class="bx b-chips"><span>Sin plano también</span><span>Croquis, fotos o la pieza</span><span>Pieza única o en serie</span><span>Se adapta a su fundición</span></div>
-    </div>
+    <figure class="cmp" id="cmp" style="--p:50%">
+      <img src="img/real/pieza-aluminio.jpg" alt="La pieza fundida en aluminio" width="1200" height="900" loading="lazy">
+      <div class="cmp-b"><img src="img/real/modelo-terminado.jpg" alt="El modelo terminado y pintado" width="1200" height="900" loading="lazy"></div>
+      <span class="lab l mono">El modelo</span><span class="lab r mono">La pieza fundida</span>
+      <i class="hdl" aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="50" aria-label="Deslizá para comparar el modelo con la pieza fundida">
+      <figcaption>La misma pieza: el modelo que hicimos y lo que salió de la fundición. <b>Deslizá para comparar.</b></figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="sec" id="servicios">
-  <div class="wrap sv">
-    <div class="sv-l">
-      <p class="kick mono"><i></i>Qué hacemos</p>
-      <h2>El modelo justo para cada pieza.</h2>
-      <p class="t">El material depende de cuántas piezas va a fundir. Le recomendamos el que más rinde para su producción.</p>
-      <figure class="sv-ph"><img src="img/real/modelo-caja-noyo.jpg" alt="Modelo y caja de noyo hechos en el taller" loading="lazy" width="1200" height="900"><figcaption class="mono">Modelo y caja de noyo · taller RyM</figcaption></figure>
+  <div class="wrap">
+    <div class="sh2">
+      <div><p class="kick mono"><i></i>Qué hacemos</p><h2 class="big">¿Qué modelo necesita su pieza?</h2></div>
+      <p class="t">Elija cuántas piezas va a fundir y el tamaño, y le mostramos el material que más rinde. Es orientativo: lo definimos juntos, según su fundición.</p>
     </div>
-    <div class="sv-r">
-      <div class="tblw"><table class="spec">
-        <thead><tr><th scope="col" class="mono">Material</th><th scope="col" class="mono">Ideal para</th><th scope="col" class="mono">Duración</th></tr></thead>
-        <tbody><tr><th scope="row">Telgopor</th><td>Piezas grandes o únicas</td><td><span class="dur" aria-label="1 de 5"><i class=on></i><i></i><i></i><i></i><i></i></span></td></tr><tr><th scope="row">Impresión 3D</th><td>Prototipos y reposiciones</td><td><span class="dur" aria-label="2 de 5"><i class=on></i><i class=on></i><i></i><i></i><i></i></span></td></tr><tr><th scope="row">Madera</th><td>Producción media</td><td><span class="dur" aria-label="3 de 5"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></td></tr><tr><th scope="row">Resina epoxi</th><td>Series, resiste el desgaste</td><td><span class="dur" aria-label="4 de 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></td></tr><tr><th scope="row">Aluminio</th><td>Series largas, no se deforma</td><td><span class="dur" aria-label="5 de 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></td></tr></tbody>
-      </table></div>
-      <dl class="dl">
-        <div><dt>¿Qué es un modelo?</dt><dd>La forma de la pieza, algo más grande para compensar la contracción y con salida para desmoldar. Con un mismo modelo se funden muchas piezas.</dd></div>
-        <div><dt>¿Y una caja de noyo?</dt><dd>El molde del noyo: la arena que forma los huecos de adentro de la pieza. También en shell molding.</dd></div>
-        <div><dt>También hacemos</dt><dd>Placas modelo para moldeo en serie, diseño 3D desde un croquis o la muestra, y coordinamos la fundición con talleres de la zona o el suyo.</dd></div>
-      </dl>
+    <div class="calc">
+      <div class="ctl">
+        <p class="mono q1">¿Cuántas piezas va a fundir?</p>
+        <div class="seg" role="group" aria-label="Cantidad de piezas"><button type="button" data-c="0" aria-pressed=false>Una sola</button><button type="button" data-c="1" aria-pressed=false>Unas pocas</button><button type="button" data-c="2" aria-pressed=true>Decenas</button><button type="button" data-c="3" aria-pressed=false>Cientos</button><button type="button" data-c="4" aria-pressed=false>Miles</button></div>
+        <p class="mono q1">Tamaño de la pieza</p>
+        <div class="seg s3" role="group" aria-label="Tamaño de la pieza"><button type="button" data-z="0" aria-pressed=false>Chica</button><button type="button" data-z="1" aria-pressed=true>Mediana</button><button type="button" data-z="2" aria-pressed=false>Grande</button></div>
+        <dl class="dl">
+          <div><dt>¿Qué es un modelo?</dt><dd>La forma de la pieza, algo más grande para compensar la contracción y con salida para desmoldar. Con un mismo modelo se funden muchas piezas.</dd></div>
+          <div><dt>¿Y una caja de noyo?</dt><dd>El molde del noyo: la arena que forma los huecos de adentro de la pieza. También en shell molding.</dd></div>
+          <div><dt>También hacemos</dt><dd>Placas modelo, diseño 3D desde un croquis o la muestra, y coordinamos la fundición con talleres de la zona o el suyo.</dd></div>
+        </dl>
+      </div>
+      <div class="res" aria-live="polite">
+        <p class="mono">Le recomendamos</p>
+        <b id="rm">Madera</b>
+        <p id="rw"></p>
+        <div class="durw"><span class="mono">Duración</span><span class="dur" id="rd"></span></div>
+        <ol class="ladder" id="rl"><li>Telgopor</li><li>Impresión 3D</li><li>Madera</li><li>Resina epoxi</li><li>Aluminio</li></ol>
+        <a class="btn pri" href="#contacto">Cotizar mi pieza <span class="ar">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -560,6 +627,38 @@ if (!/enviado=1/.test(location.search)) {
 const hdr = $('.hdr');
 addEventListener('scroll', () => hdr.classList.toggle('sc', scrollY > 40), { passive: true });
 if (/enviado=1/.test(location.search)) { $('#gracias').classList.add('show'); setTimeout(() => $('#contacto').scrollIntoView(), 300); }
+
+/* comparador modelo / pieza */
+const cmp = $('#cmp'), cr = cmp.querySelector('input');
+const setP = (v) => { cmp.style.setProperty('--p', v + '%'); cr.value = v; };
+cr.addEventListener('input', () => { hint = false; setP(cr.value); });
+let hint = true;
+new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t0 = performance.now(); (function an(t) { if (!hint) return; const k = Math.min(1, (t - t0) / 2600);
+    setP(Math.round(50 + 30 * Math.sin(k * Math.PI * 2) * (1 - k * .2))); if (k < 1) requestAnimationFrame(an); else setP(50); })(t0);
+}, { threshold: .5 }).observe(cmp);
+
+/* calculadora de material */
+const MAT = [
+  ['Telgopor', 'Para una pieza única y grande: se hace rápido y es lo más económico. Se usa una sola vez.', 1],
+  ['Impresión 3D', 'Para prototipos, reposiciones y pocas piezas: rápido y preciso, directo del archivo 3D.', 2],
+  ['Madera', 'La más usada: laqueada y con portadas, aguanta muchos moldeos y se puede reparar.', 3],
+  ['Resina epoxi', 'Estable y resistente al desgaste: para series de cientos de piezas sin perder medida.', 4],
+  ['Aluminio', 'No se deforma ni se gasta: para series largas y moldeo a máquina.', 5]
+];
+let qc = 2, qz = 1;
+function pick() { if (qc === 0) return qz === 2 ? 0 : 1; if (qc === 1) return qz === 2 ? 2 : 1; if (qc === 2) return 2; if (qc === 3) return 3; return qz === 2 ? 3 : 4; }
+function calc() {
+  const m = MAT[pick()], rm = $('#rm');
+  rm.style.opacity = 0; setTimeout(() => { rm.textContent = m[0]; rm.style.opacity = 1; }, 150);
+  $('#rw').textContent = m[1];
+  $('#rd').innerHTML = Array.from({ length: 5 }, (_, k) => k < m[2] ? '<i class="on"></i>' : '<i></i>').join('');
+  $$('#rl li').forEach((li, k) => li.classList.toggle('on', k === pick()));
+}
+$$('[data-c]').forEach((b) => b.addEventListener('click', () => { qc = +b.dataset.c; $$('[data-c]').forEach((x) => x.setAttribute('aria-pressed', x === b)); calc(); }));
+$$('[data-z]').forEach((b) => b.addEventListener('click', () => { qz = +b.dataset.z; $$('[data-z]').forEach((x) => x.setAttribute('aria-pressed', x === b)); calc(); }));
+calc();
 
 /* adjunto */
 const adj = $('#adj'), adjn = $('#adjn'), adjDef = adjn.textContent, drop = $('#drop');
