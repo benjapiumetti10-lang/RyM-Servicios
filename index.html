@@ -166,7 +166,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .defs b{font-weight:500;font-size:15.5px}
 .defs span{color:var(--mute);font-size:14.5px;line-height:1.5}
 .igh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.ig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
 .ig a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--panel)}
 .ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--e),opacity .3s}
 .ig a:hover img{transform:scale(1.04)}
@@ -385,7 +385,9 @@ form .full{grid-column:1/-1}
   .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .defs{grid-template-columns:minmax(0,1fr)}
-  .ig{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ig{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:12px calc(-1 * var(--gx)) 0;padding:0 var(--gx) 6px;scrollbar-width:none}
+  .ig::-webkit-scrollbar{display:none}
+  .ig a{flex:0 0 44%;scroll-snap-align:start}
   .igh .btn{height:36px}
   .sec .t{font-size:16px}
 }
@@ -415,7 +417,7 @@ form .full{grid-column:1/-1}
     <div class="view on" data-v="intro">
       <p class="kick mono"><i></i>Modelería industrial · San Francisco, Córdoba</p>
       <h1>Hacemos los modelos para fabricar piezas de metal.</h1>
-      <p class="t">Para fundir una pieza, la fundición necesita un modelo. Nosotros lo hacemos a partir de su plano, un croquis o la pieza original.</p>
+      <p class="t">Para fundir una pieza, la fundición necesita un modelo. Nosotros lo hacemos a partir de su plano, un croquis o la pieza original, aunque esté rota o ya no se consiga.</p>
       <div class="ctas">
         <button class="btn pri pulse" type="button" data-tour>Ver cómo funciona <span class="ar">→</span></button>
         <a class="btn" href="#contacto">Pedir cotización</a>
@@ -431,7 +433,7 @@ form .full{grid-column:1/-1}
     <div class="view" data-v="1">
       <p class="mono num">02 / 05 · Dibujo 3D</p>
       <h2>La dibujamos en 3D.</h2>
-      <p class="t">Con las últimas herramientas de diseño, para trabajar rápido y sin errores. Usted la aprueba y le pasamos presupuesto y plazo.</p>
+      <p class="t">Con las últimas herramientas de diseño 3D. Usted la ve y la aprueba antes de que fabriquemos nada, así el modelo sale bien la primera vez.</p>
       <div class="only-m"><button class="btn sm" type="button" data-go="2">Siguiente paso <span class="ar">→</span></button></div>
     </div>
     <div class="view" data-v="2">
@@ -480,6 +482,7 @@ form .full{grid-column:1/-1}
       <p class="kick mono"><i></i>Nosotros</p>
       <h2 class="big">Más de 40 años haciendo modelos para fundición.</h2>
       <p class="t">Somos RyM Servicios, un taller de modelería de San Francisco, Córdoba. Hacemos modelos y cajas de noyo para fundiciones e industrias, desde una pieza única hasta producción en serie, con diseño 3D de última tecnología y el oficio de siempre.</p>
+      <p class="t">Trabajamos para fundiciones, metalúrgicas y fábricas de maquinaria agrícola del centro del país, entre ellas Acerías 4C, Salvay e INDAVE.</p>
       <div class="stats">
         <div><b>40<em>+</em></b><span>años de oficio</span></div>
         <div><b>5</b><span>materiales de modelo</span></div>
@@ -492,7 +495,7 @@ form .full{grid-column:1/-1}
       <div class="cmp-b"><img src="img/real/modelo-terminado.jpg" alt="El modelo terminado y pintado" width="1200" height="900" loading="lazy"></div>
       <span class="lab l mono">El modelo</span><span class="lab r mono">La pieza fundida</span>
       <i class="hdl" aria-hidden="true"></i>
-      <input type="range" min="0" max="100" value="50" aria-label="Deslizá para comparar el modelo con la pieza fundida">
+      <input type="range" min="0" max="100" value="50" aria-label="Deslice para comparar el modelo con la pieza fundida">
       <figcaption>La misma pieza: el modelo que hicimos y lo que salió de la fundición. <b>Deslizá para comparar.</b></figcaption>
     </figure>
   </div>
@@ -536,9 +539,7 @@ form .full{grid-column:1/-1}
       <a href="https://www.instagram.com/rymservicios_sf/p/Df40bd4m9Zn/" target="_blank" rel="noopener"><img src="img/ig/Df40bd4m9Zn.webp" alt="Modelo grande en telgopor para fundición" loading="lazy" width="640" height="800"></a>
       <a href="https://www.instagram.com/rymservicios_sf/reel/Dfw_vJ8AF2C/" target="_blank" rel="noopener"><img src="img/ig/Dfw_vJ8AF2C.webp" alt="Así nace un enfriador de camiones y tractores" loading="lazy" width="640" height="800"></a>
       <a href="https://www.instagram.com/rymservicios_sf/p/DfowQ0RAver/" target="_blank" rel="noopener"><img src="img/ig/DfowQ0RAver.webp" alt="Toda pieza fundida empezó siendo un modelo" loading="lazy" width="640" height="800"></a>
-      <a href="https://www.instagram.com/rymservicios_sf/p/Dfot1bmG9_8/" target="_blank" rel="noopener"><img src="img/ig/Dfot1bmG9_8.webp" alt="Sin plano no importa: con una foto o un croquis alcanza" loading="lazy" width="640" height="800"></a>
-      <a href="https://www.instagram.com/rymservicios_sf/reel/DfotOXrAAEc/" target="_blank" rel="noopener"><img src="img/ig/DfotOXrAAEc.webp" alt="¿Tenés una idea? Video del proceso" loading="lazy" width="640" height="800"></a>
-    </div>
+      <a href="https://www.instagram.com/rymservicios_sf/p/Dfot1bmG9_8/" target="_blank" rel="noopener"><img src="img/ig/Dfot1bmG9_8.webp" alt="Sin plano no importa: con una foto o un croquis alcanza" loading="lazy" width="640" height="800"></a>    </div>
   </div>
 </section>
 
@@ -547,7 +548,7 @@ form .full{grid-column:1/-1}
     <div class="txt">
       <p class="kick mono"><i></i>Contacto</p>
       <h2>Pedir cotización.</h2>
-      <p class="t">Mándenos un plano, un croquis o fotos de la pieza. Lo llamamos o coordinamos una videollamada; si está en la zona, lo visitamos.</p>
+      <p class="t">Mándenos un plano, un croquis o fotos de la pieza. Lo llamamos o coordinamos una videollamada, y si su planta está a menos de 150 km, lo visitamos.</p>
       <div class="direct">
         <a href="https://wa.me/5493564476372?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20RyM%20Servicios" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+54 9 3564 47-6372</b><i>↗</i></a>
         <a href="mailto:rymservicios.sf@gmail.com"><span class="mono">Correo</span><b>rymservicios.sf@gmail.com</b><i>↗</i></a>
@@ -567,7 +568,7 @@ form .full{grid-column:1/-1}
       <label class="fld">WhatsApp o teléfono<input name="Teléfono" type="tel" required autocomplete="tel" inputmode="tel"></label>
       <label class="fld">Correo (opcional)<input name="email" type="email" autocomplete="email"></label>
       <label class="fld full">¿Cuántas piezas necesita?<select name="Cantidad"><option value="Sin definir">Todavía no sé</option><option>Una sola</option><option>Hasta 10</option><option>Hasta 100</option><option>Más de 100</option></select></label>
-      <label class="fld full">Qué pieza necesita<textarea name="Consulta" placeholder="Pieza, material y cantidad aproximada."></textarea></label>
+      <label class="fld full">Qué pieza necesita<textarea name="Consulta" placeholder="Qué pieza es, para qué máquina y en qué metal se funde."></textarea></label>
       <label class="drop full" id="drop">
         <input id="adj" type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.step,.stp,.stl,.dwg,.dxf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
