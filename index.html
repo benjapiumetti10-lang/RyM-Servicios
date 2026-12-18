@@ -439,7 +439,7 @@ form .full{grid-column:1/-1}
     <div class="view" data-v="2">
       <p class="mono num">03 / 05 · El modelo</p>
       <h2>Hacemos el modelo.</h2>
-      <p class="t">Lo hacemos con contracción, salidas y sobremedida para mecanizar, para que la pieza fundida salga a medida. El material depende de cuántas piezas necesite: telgopor, impresión 3D, madera, resina o aluminio.</p>
+      <p class="t">Lo hacemos con contracción, salidas y sobremedida para mecanizar, para que la pieza fundida salga a medida. El material depende de cuántas piezas necesite: telgopor, impresión 3D, madera, aluminio o fundición.</p>
       <div class="only-m"><button class="btn sm" type="button" data-go="3">Siguiente paso <span class="ar">→</span></button></div>
     </div>
     <div class="view" data-v="3">
@@ -524,7 +524,7 @@ form .full{grid-column:1/-1}
         <b id="rm">Madera</b>
         <p id="rw"></p>
         <div class="durw"><span class="mono">Duración</span><span class="dur" id="rd"></span></div>
-        <ol class="ladder" id="rl"><li>Telgopor</li><li>Impresión 3D</li><li>Madera</li><li>Resina epoxi</li><li>Aluminio</li></ol>
+        <ol class="ladder" id="rl"><li>Telgopor</li><li>Impresión 3D</li><li>Madera</li><li>Aluminio</li><li>Fundición</li></ol>
         <a class="btn pri" href="#contacto">Cotizar mi pieza <span class="ar">→</span></a>
       </div>
     </div>
@@ -665,11 +665,11 @@ const MAT = [
   ['Telgopor', 'Para una pieza única y grande: se hace rápido y es lo más económico. Se usa una sola vez.', 1],
   ['Impresión 3D', 'Para prototipos, reposiciones y pocas piezas: rápido y preciso, directo del archivo 3D.', 2],
   ['Madera', 'La más usada: laqueada y con portadas, aguanta muchos moldeos y se puede reparar.', 3],
-  ['Resina epoxi', 'Estable y resistente al desgaste: para series de cientos de piezas sin perder medida.', 4],
-  ['Aluminio', 'No se deforma ni se gasta: para series largas y moldeo a máquina.', 5]
+  ['Aluminio', 'Liviano y no se deforma: para series de cientos de piezas sin perder medida.', 4],
+  ['Aluminio o fundición', 'Modelos metálicos que no se gastan: para miles de piezas y moldeo a máquina.', 5]
 ];
 let qc = 2, qz = 1;
-function pick() { if (qc === 0) return qz === 2 ? 0 : 1; if (qc === 1) return qz === 2 ? 2 : 1; if (qc === 2) return 2; if (qc === 3) return 3; return qz === 2 ? 3 : 4; }
+function pick() { if (qc === 0) return qz === 2 ? 0 : 1; if (qc === 1) return qz === 2 ? 2 : 1; if (qc === 2) return 2; if (qc === 3) return 3; return 4; }
 function calc() {
   const m = MAT[pick()], rm = $('#rm');
   rm.style.opacity = 0; setTimeout(() => { rm.textContent = m[0]; rm.style.opacity = 1; }, 150);
